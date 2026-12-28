@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahmoud Abo Gabal — Direction E</title>
+<style>
+:root{--bg:#fdfaf4;--ink:#16150f;--ink2:#5b594f;--ink3:#8f8d81;--line:#e2ddd0;--acc:#e2602a;--soft:#f4eee0}
+*{box-sizing:border-box}
+body{margin:0!important;padding:0!important;background:var(--bg);color:var(--ink);
+ font-family:'Alexandria',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.ser{font-family:'Instrument Serif',serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:40;background:var(--bg);transition:padding .28s ease,box-shadow .28s ease}
+header{background:var(--bg)!important;color:var(--ink)!important}
+header.tight{padding:13px 0;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(22,21,15,.05)}
+header .name{font-weight:600;font-size:15px;letter-spacing:-.01em}
+header .name i{font-style:normal;color:var(--acc)}
+nav{display:flex;gap:26px;align-items:center}
+nav a{font-size:13px;color:var(--ink2)}
+nav a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);border-radius:100px;padding:6px 12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;background:#fff}
+
+/* HERO */
+.hero{position:relative;padding:52px 0 0;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 22px}
+.hey{font-size:19px;color:var(--ink2);margin:0 0 6px}
+.hey b{color:var(--ink);font-weight:600}
+h1{margin:0;font-size:clamp(40px,4.5vw,62px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+h1 .it{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--acc)}
+.hero .sub{margin:22px 0 0;font-size:16px;line-height:1.6;color:var(--ink2);max-width:470px}
+.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{background:var(--ink);color:#fff;padding:14px 24px;border-radius:100px;font-size:14px;font-weight:500;border:1px solid var(--ink)}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.o:hover{border-color:var(--ink);background:transparent}
+.pwrap{position:relative;justify-self:end;width:100%;max-width:430px}
+.pwrap .disc{display:none!important}
+.pwrap .ph{position:relative;z-index:1;border-radius:20px;overflow:hidden;box-shadow:0 26px 60px rgba(22,21,15,.18)}
+.pwrap img{width:100%;display:block;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 26%}
+.pwrap .badge{position:absolute;z-index:2;left:-14px;top:26px;background:#fff;border:1px solid var(--line);border-radius:14px;
+ padding:11px 14px;box-shadow:0 12px 30px rgba(22,21,15,.07)}
+.pwrap .badge b{display:block;font-size:19px;letter-spacing:-.02em}
+.pwrap .badge span{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+
+/* NOW CARD */
+.now{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;
+ display:block;box-shadow:0 16px 40px rgba(22,21,15,.05)}
+.now .lbl{margin-bottom:2px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.now p{margin:8px 0 0;font-size:14.5px;line-height:1.6;max-width:46ch}
+.now .pill{display:inline-block;margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--acc);border:1px solid #f0cfc0;background:#fdf1ea;padding:6px 11px;border-radius:100px;white-space:nowrap}
+
+/* TICKER */
+.tick{margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.tick .in{display:flex;white-space:nowrap;animation:mv 40s linear infinite}
+.tick span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+ padding:13px 24px;color:var(--ink2);border-right:1px solid var(--line)}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+section{padding:88px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:30px}
+.sh h2{margin:0;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;font-weight:700}
+.sh h2 .it{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.sh em{font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+
+/* STORY */
+.story{display:block;max-width:730px}
+.story .ph{border-radius:18px;overflow:hidden;background:var(--soft)}
+.story .ph img{width:100%;display:block;aspect-ratio:4/3.4;object-fit:cover}
+.story .ph .cap{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding:10px 14px}
+.story p{font-size:16.5px;line-height:1.68;color:var(--ink2);margin:0 0 16px}
+.story p:first-child{font-size:21px;line-height:1.45;color:var(--ink);letter-spacing:-.015em}
+.story p b{color:var(--ink);font-weight:600}
+
+/* NUMBERS */
+.nrow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line)}
+.nrow div{padding:24px 22px 0;border-right:1px solid var(--line)}
+.nrow div:last-child{border-right:0}
+.nrow b{display:block;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em;line-height:1}
+.nrow b i{font-style:normal;color:var(--acc)}
+.nrow p{margin:9px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.proof{display:flex;gap:34px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.proof span{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.proof b{font-weight:500;color:var(--ink2)}
+.nrow .y{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:12px}
+
+/* PROGRAMMES */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px 26px;display:flex;flex-direction:column}
+.pc .no{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--acc);letter-spacing:.12em;margin-bottom:16px}
+.pc h3{margin:0 0 10px;font-size:19px;letter-spacing:-.02em;font-weight:600;line-height:1.2}
+.pc p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.pc .tags{margin-top:auto;padding-top:18px;font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.1em;
+ text-transform:uppercase;color:var(--ink3)}
+
+/* WALL */
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rgrid figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:var(--soft)}
+
+.rgrid .w2{grid-column:span 2}
+.rgrid .w3{grid-column:span 3}
+.rgrid img{width:100%;height:100%;display:block;object-fit:cover;aspect-ratio:3/4}
+
+.rgrid .w2 img{aspect-ratio:2/1.02}
+.rgrid .w3 img{aspect-ratio:21/8}
+.rgrid figcaption{position:absolute;bottom:0;left:0;right:0;padding:22px 12px 10px;font-family:'IBM Plex Mono',monospace;
+ font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+ background:linear-gradient(0deg,rgba(15,14,11,.72),transparent)}
+.feedlbl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:26px 0 10px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.strip figure{margin:0;border-radius:14px;overflow:hidden;background:var(--soft);position:relative}
+.strip img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+.strip figcaption{position:absolute;bottom:0;left:0;right:0;padding:9px 11px;font-family:'IBM Plex Mono',monospace;
+ font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(15,14,11,.62)}
+
+/* QUOTES */
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.qc{background:var(--soft);border-radius:16px;padding:26px 26px 22px}
+.qc p{margin:0 0 16px;font-size:17px;line-height:1.5;letter-spacing:-.012em}
+.qc .w{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.qc .w b{color:var(--ink);font-weight:400}
+
+/* ORGS */
+.orgs{display:flex;flex-wrap:wrap;gap:10px}
+.orgs span{border:1px solid var(--line);border-radius:100px;padding:9px 16px;font-size:12.5px;color:var(--ink2);background:#fff}
+
+/* CONTACT */
+.contact{margin-top:88px;background:#16150f;color:#f7f3e8;border-radius:26px;padding:56px 48px 48px}
+.contact .eyebrow{color:#f0a483}
+.contact h2{margin:0 0 18px;font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.04em;font-weight:700}
+.contact h2 .it{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#f0a483}
+.contact p{margin:0 0 28px;font-size:15.5px;line-height:1.6;color:#b9b4a5;max-width:460px}
+.contact .btn{background:#f7f3e8;color:#16150f;border-color:#f7f3e8}
+.contact .btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.cline{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px;border-top:1px solid #302e26;padding-top:22px}
+.cline .k{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#7d7869;display:block;margin-bottom:7px}
+.cline a,.cline div{font-size:13px}
+.cline a:hover{color:#f0a483}
+footer{display:flex;justify-content:space-between;padding:26px 0 40px;font-family:'IBM Plex Mono',monospace;
+ font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+
+@media (max-width:1040px){
+  .wrap{padding:0 22px}
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:34px}
+  .pwrap{justify-self:start;max-width:100%;order:-1}
+  .pwrap .disc{inset:auto -8px 6px auto;width:74%}
+  .pwrap .badge{left:auto;right:8px;top:14px}
+  .now{grid-template-columns:1fr;gap:12px;padding:18px}
+  nav{display:none}
+  .story{grid-template-columns:1fr;gap:26px}
+  .nrow{grid-template-columns:1fr 1fr}
+  .nrow div:nth-child(5){grid-column:span 2;border-right:0}
+  .nrow div{padding:22px 16px 0}
+  .nrow div:nth-child(2){border-right:0}
+  .nrow div:nth-child(3),.nrow div:nth-child(4){margin-top:22px;border-top:1px solid var(--line)}
+  .nrow div:nth-child(4){border-right:0}
+  .pgrid{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .rgrid{grid-template-columns:1fr 1fr}
+  .rgrid .tall{grid-row:span 1;grid-column:span 2}
+  .sh{flex-direction:column;align-items:flex-start;gap:7px}
+  .rgrid .w2,.rgrid .w3{grid-column:span 2}
+  .rgrid .tall img{aspect-ratio:3/4}
+  .rgrid .w2 img{aspect-ratio:4/3}
+  .rgrid .w3 img{aspect-ratio:16/9}
+  .qs{grid-template-columns:1fr}
+  section{padding:64px 0 0}
+  .contact{margin-top:64px;border-radius:20px;padding:34px 22px 30px}
+  .cline{grid-template-columns:1fr;gap:16px}
+  footer{flex-direction:column;gap:8px;padding:22px 0 30px}
+}
+
+
+
+.open{position:relative;min-height:100vh;display:block;margin:0 calc(50% - 50vw);overflow:hidden;background:#0d0c0a}
+.open .oimg{position:absolute;inset:0;width:100%}
+.open .oimg img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.open .oimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,5,4,.96) 0%,rgba(6,5,4,.90) 30%,rgba(6,5,4,.62) 58%,rgba(6,5,4,.22) 100%)}
+.open .otxt{position:relative;z-index:2;text-shadow:0 1px 24px rgba(0,0,0,.45);padding:118px max(40px,calc(50vw - 590px)) 118px;max-width:660px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:stretch;padding:40px 0 0}
+.intro .pwrap{max-width:100%;justify-self:stretch}
+.intro .pwrap .disc{display:none}
+.intro .pwrap .ph{border-radius:18px;box-shadow:0 20px 50px rgba(22,21,15,.13)}
+.intro .pwrap img{aspect-ratio:1/1;object-position:50% 24%}
+.intro .now{align-self:center;margin-top:0}
+.tick{position:relative}
+.tick{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%)}
+.tick::before,.tick::after{display:none}
+.tick::before{left:0;background:linear-gradient(90deg,var(--bg),rgba(253,250,244,0))}
+.tick::after{right:0;background:linear-gradient(270deg,var(--bg),rgba(253,250,244,0))}
+#programmes .sh{margin-bottom:18px}
+@media (max-width:1040px){
+  .open{min-height:0;display:block;padding-bottom:0}
+  .open .oimg{position:relative;inset:auto;width:100%;height:55vh}
+  .open .oimg::after{background:linear-gradient(180deg,rgba(8,7,6,.10),rgba(8,7,6,.55))}
+  .open .otxt{padding:22px 24px 44px;max-width:100%}
+  .oname{font-size:clamp(40px,11.5vw,56px)}
+  .intro{grid-template-columns:1fr;gap:22px;padding-top:30px}
+  .intro .pwrap img{aspect-ratio:1/1;object-position:50% 22%}
+  .nrow{grid-template-columns:1fr;border-top:1px solid var(--line)}
+  .nrow div{display:grid;grid-template-columns:92px 1fr;padding:15px 2px;border-right:0;border-bottom:1px solid var(--line)}
+  .nrow div:nth-child(5){grid-column:auto;border-top:0;margin-top:0}
+  .nrow div:nth-child(3),.nrow div:nth-child(4){margin-top:0;border-top:0}
+  .nrow b{grid-column:1;grid-row:1/3;align-self:center;font-size:30px}
+  .nrow p{grid-column:2;grid-row:1;margin:0;font-size:12.5px;line-height:1.4}
+  .nrow .y{grid-column:2;grid-row:2;margin:5px 0 0;text-align:left;font-size:8px}
+  .nrow div:nth-child(5){grid-column:span 2;border-right:0;border-top:1px solid var(--line);margin-top:8px}
+}
+
+/* full-bleed header background */
+header{background:transparent!important;position:sticky}
+header::before{content:"";position:absolute;top:-90px;bottom:0;left:calc(50% - 50vw);width:100vw;background:#fdfaf4;border-bottom:1px solid var(--line);z-index:-1;transition:background .3s ease}
+body.oa header::before{background:#fdfaf4;border-bottom-color:var(--line)}
+body.oa header.tight::before{background:#fdfaf4;border-bottom-color:var(--line)}
+body.oa header.tight{color:var(--ink)}
+
+@media (max-width:1040px){
+  .open .oimg img{object-position:62% 44%}
+  .open .oimg::after{background:linear-gradient(180deg,rgba(10,9,7,.30),rgba(10,9,7,.55) 42%,rgba(10,9,7,.92))}
+  body.ob .open .oimg::after{background:linear-gradient(180deg,rgba(253,250,244,.18),rgba(253,250,244,.60) 42%,rgba(253,250,244,.96))}
+  .oname{font-size:clamp(40px,11.5vw,56px)}
+  .open .osub{display:none}
+  .open .oline{font-size:18px;margin-top:18px}
+  .open .btns{margin-top:24px}
+  .open .btn{padding:12px 18px;font-size:13px}
+  .ocue{display:none}
+}
+
+
+body.oa .topfill{display:none}
+body.oa .topfill.light{background:#fdfaf4}
+
+/* ---------- MOTION ---------- */
+#pgbar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none}
+.js .hin{opacity:0;transform:translateY(16px);transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1)}
+.js .hin.on{opacity:1;transform:none}
+.js [data-rv]{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1)}
+.js [data-rv].in{opacity:1;transform:none}
+.pwrap img{transform:scale(1);transform-origin:50% 40%}
+.nrow b{font-variant-numeric:tabular-nums}
+.rgrid figure img{transform:scale(1.1)}
+.rail{margin-top:14px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+ padding:0 0 6px;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing}
+.rail figure{margin:0;flex:0 0 296px;scroll-snap-align:start;position:relative;border-radius:14px;overflow:hidden;background:var(--soft)}
+.rail img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.rail figure:hover img{transform:scale(1.06)}
+.rail figcaption{position:absolute;bottom:0;left:0;right:0;padding:20px 11px 9px;font-family:'IBM Plex Mono',monospace;
+ font-size:8px;letter-spacing:.11em;text-transform:uppercase;color:#fff;
+ background:linear-gradient(0deg,rgba(12,11,8,.72),rgba(12,11,8,0))}
+.railwrap{margin-top:26px}
+.railhint{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:16px 0 0}
+@media (prefers-reduced-motion:reduce){
+ .js .hin,.js [data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+ .pwrap img,.rgrid figure img,.rail img{transform:none!important}
+ #pgbar{display:none}
+ html{scroll-behavior:auto}
+}
+
+
+/* opening text = light on dark */
+.open .otxt,.open .otxt *{color:#f7f2e8}
+.open .kick{color:#c9c1b2}
+.open .otxt .btn{background:#f7f2e8;color:#14130f;border-color:#f7f2e8}
+.open .otxt .btn.ghost,.open .otxt .btn2{background:transparent;color:#f7f2e8;border-color:rgba(247,242,232,.42)}
+header{background:#fdfaf4!important;color:#16150f!important}
+
+.oname .ln1{display:block}
+.oname .ln2{display:block}
+.nowline{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+@media (max-width:1040px){
+  .open .oimg img{object-position:50% 58%;transform:scale(1.14)}
+  .open .oimg{height:52vh}
+  .open .otxt{padding:16px 24px 40px}
+  .oname{font-size:clamp(38px,10.5vw,50px)}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body class="oa">
+<div class="topfill" id="topfill"></div>
+<div class="wrap">
+
+<header style="background:#fdfaf4">
+  <div class="name">Mahmoud Abo Gabal<i>.</i></div>
+  <nav>
+    <a href="#story">About</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#rooms">Photos</a>
+    <a href="#contact">Contact</a>
+    <a class="lang" href="#">EN / العربية</a>
+  </nav>
+</header>
+
+<section class="open">
+  <div class="oimg"><img src="assets/photos/hall-dark.jpg" alt="The hall from the back"></div>
+  <div class="otxt">
+    <p class="oeye">Trainer &middot; Egypt &middot; Since 2017</p>
+    <h1 class="oname"><span class="ln1">Mahmoud</span><span class="ser ln2">Abo Gabal</span></h1>
+    <p class="oline">I teach people how to walk into a room and <span class="it">be believed</span>.</p>
+    <p class="osub">Soft skills, employability and training of trainers. Twenty-five thousand people through my sessions since I started at seventeen.</p>
+    <div class="btns">
+      <a class="btn" href="#contact">Book a programme</a>
+      <a class="btn o" href="#numbers">The numbers</a>
+    </div>
+  </div>
+  <div class="ocue"><span>Scroll</span><i></i></div>
+</section>
+
+<div class="intro">
+  <div class="pwrap">
+    <div class="disc"></div>
+    <div class="ph"><img src="assets/photos/portrait-sun.jpg" alt="Mahmoud Abo Gabal"></div>
+    <div class="badge"><b>200+</b><span>trainers taught</span></div>
+  </div>
+  <div class="now">
+    <div class="lbl">Right now</div>
+    <p><b style="font-weight:600">Training Specialist at eyouth</b> &mdash; employability, personal branding and interview preparation, plus the freelancing track for gig-economy programmes.</p>
+    <div class="pill">Open for 2027</div>
+    <div class="nowline">Based in Cairo &middot; works across Egypt</div>
+  </div>
+</div>
+
+<div class="tick"><div class="in">
+  <span>25,000+ trained</span><span>200+ trainers taught</span><span>600 hours · one summer</span><span>3,000+ in MCIT grants</span><span>500+ women · Femmelancers</span>
+  <span>25,000+ trained</span><span>200+ trainers taught</span><span>600 hours · one summer</span><span>3,000+ in MCIT grants</span><span>500+ women · Femmelancers</span>
+</div></div>
+
+<section id="story">
+  <div class="sh"><h2>The short <span class="it">version</span></h2><em>Beheira → Cairo → everywhere</em></div>
+  <div class="story">
+    <div>
+      <p>I started at seventeen, in Beheira schools: <b>300 awareness sessions, more than 10,000 students.</b> Nobody was talking to them about the things I talked about.</p>
+      <p>Since then the room is bigger and the subject is employability, freelancing and how to train other trainers, but the method has not moved: put people under a real constraint, give them a task, and let the room show them what they can do.</p>
+      <p>In Tanta, five days of soft skills ended with engineers building structures out of scrap on the floor. In Alexandria, engineering students spent a summer learning to sell work they had not made yet.</p>
+      <p>I work in Arabic with students, graduates and trainers between 16 and 35, and in English with NGOs and international programmes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="sh"><h2>Numbers, <span class="it">with the year</span></h2><em>Each one tied to a programme</em></div>
+  <div class="nrow">
+    <div><span class="y">2017 → today</span><b><span class="n" data-to="25000">25,000</span><i>+</i></b><p>people through my sessions</p></div>
+    <div><span class="y">TOT · 2024</span><b><span class="n" data-to="200">200</span><i>+</i></b><p>trainers taught to train</p></div>
+    <div><span class="y">NTI × Career 180 · 2025</span><b><span class="n" data-to="600">600</span></b><p>students, 600 hours, 100 sessions</p></div>
+    <div><span class="y">MCIT grants</span><b><span class="n" data-to="3000">3,000</span><i>+</i></b><p>students in funded programmes</p></div>
+    <div><span class="y">Instagram · today</span><b><span class="n" data-to="61.2" data-dec="1">61.2</span><i>K</i></b><p>followers on @abogabal_career</p></div>
+  </div>
+  <div class="proof">
+    <span><b>#1 Career Development Trainer, Egypt</b> — Favikon ranking</span>
+    <span><b>LinkedIn Top 200 Creators</b> — Teaching &amp; Education</span>
+  </div>
+</section>
+
+<section id="programmes">
+  <div class="sh"><h2>What I <span class="it">run</span></h2><em>Four formats</em></div>
+  <div class="pgrid">
+    <div class="pc"><div class="no">01 / TOT</div><h3>Training of trainers</h3>
+      <p>Twenty to forty trainers, five days. They leave with a session they designed, delivered and were critiqued on.</p>
+      <div class="tags">Etijah · UNFPA · NIGSD</div></div>
+    <div class="pc"><div class="no">02 / EMPLOYABILITY</div><h3>Freelancing &amp; work readiness</h3>
+      <p>Six hundred engineering students over one summer, across governorates, with Career 180 and NTI.</p>
+      <div class="tags">NTI · Career 180 · eyouth</div></div>
+    <div class="pc"><div class="no">03 / COACHING</div><h3>One-to-one</h3>
+      <p>Two hundred sessions and counting, online, for people making their first or second career move.</p>
+      <div class="tags">Online · by referral</div></div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="sh"><h2>In the <span class="it">room</span></h2><em>Real sessions, real cohorts</em></div>
+  <div class="rgrid">
+    <figure><img src="assets/photos/theatre-red.jpg" alt="On stage in a theatre hall"><figcaption>On stage · theatre hall</figcaption></figure>
+    <figure><img src="assets/photos/mic.jpg" alt="With a mic, mid-session"><figcaption>With a mic, mid-session</figcaption></figure>
+    <figure><img src="assets/photos/strengths.jpg" alt="Beside the strengths screen"><figcaption>Discover your strengths</figcaption></figure>
+  </div>
+</section>
+
+<section id="said">
+  <div class="sh"><h2>What people <span class="it">say</span></h2><em>In their own words</em></div>
+  <div class="qs">
+    <div class="qc"><p>"Before his training I struggled with severe social anxiety and thought speaking in front of an audience was nearly impossible. In a short period he got me to speak in front of over 1,000 people with total confidence."</p>
+      <div class="w"><b>Zeyad Emara</b> · engineering student, Damanhour</div></div>
+    <div class="qc"><p>"He provided us with valuable insights into freelancing: how to build a portfolio, write effective proposals, communicate with clients. Real-world knowledge that goes beyond theory."</p>
+      <div class="w"><b>Liza Awad</b> · NTI freelancing cohort</div></div>
+  </div>
+</section>
+
+<section id="orgs">
+  <div class="sh"><h2>Who I work <span class="it">with</span></h2><em>Current and recent</em></div>
+  <div class="orgs">
+    <span>NTI</span><span>Career 180</span><span>eyouth</span><span>Etijah</span><span>UNFPA</span>
+    <span>Ministry of Youth &amp; Sports</span><span>NIGSD · Ministry of Planning</span><span>MCIT</span>
+    <span>Entreprenelle / MINT</span><span>CEDARE</span><span>TEDxMillennium</span><span>EDU2be</span>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <p class="eyebrow">Book a programme</p>
+  <h2>Tell me about the room you have, <span class="it">I'll tell you what we do in it.</span></h2>
+  <p>Programme design, TOT cohorts of 20 to 40, employability modules for universities and NGOs, and one-to-one coaching.</p>
+  <a class="btn" href="mailto:mahmoudhamdy7122@gmail.com">Email me</a>
+  <div class="cline">
+    <div><span class="k">Email</span><a href="mailto:mahmoudhamdy7122@gmail.com">mahmoudhamdy7122@gmail.com</a></div>
+    <div><span class="k">Phone</span><a href="tel:+201274129589">+20 127 412 9589</a></div>
+    <div><span class="k">Elsewhere</span><a href="https://www.linkedin.com/in/abogabal1">LinkedIn</a> · <a href="https://www.instagram.com/abogabal_career">Instagram</a></div>
+  </div>
+</div>
+
+<footer><span>Mahmoud Hamdy Abo Gabal</span><span>El-Rahmaniya, Beheira, Egypt</span><span>Last updated December 2026</span></footer>
+</div>
+
+<div id="pgbar"></div>
+<script>
+(function(){
+ var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.documentElement.classList.add('js');
+ var heroBits=[].slice.call(document.querySelectorAll('.hero > div:first-child > *'));
+ heroBits.push(document.querySelector('.pwrap'));
+ heroBits.forEach(function(el,i){el.classList.add('hin');el.style.transitionDelay=(70+i*80)+'ms';});
+ requestAnimationFrame(function(){requestAnimationFrame(function(){heroBits.forEach(function(el){el.classList.add('on');});});});
+
+ var io=new IntersectionObserver(function(es){
+   es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+ },{rootMargin:'0px 0px -10% 0px',threshold:0.06});
+
+ var sels=['.sh','.story .ph','.story > div > p','.nrow > div','.pgrid > .pc','.rgrid > figure','.railwrap','.qs > .qc','.strip > figure','.chips span','.contact > *','.now','.tick'];
+ sels.forEach(function(sel){
+   [].slice.call(document.querySelectorAll(sel)).forEach(function(el,i){
+     el.setAttribute('data-rv','');
+     el.style.transitionDelay=Math.min(i,5)*65+'ms';
+     io.observe(el);
+   });
+ });
+
+ /* counters */
+ var counted=false;
+ function runCount(){
+   if(counted) return; counted=true;
+   [].slice.call(document.querySelectorAll('.nrow .n')).forEach(function(el){
+     var to=parseFloat(el.getAttribute('data-to')); if(!to) return;
+     var dec=parseInt(el.getAttribute('data-dec')||'0',10);
+     var t0=null, dur=1150;
+     function step(ts){
+       if(!t0) t0=ts; var p=Math.min((ts-t0)/dur,1);
+       var e=1-Math.pow(1-p,3);
+       var v=to*e;
+       el.textContent=dec? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+       if(p<1) requestAnimationFrame(step);
+     }
+     requestAnimationFrame(step);
+   });
+ }
+ var nrow=document.querySelector('.nrow');
+ if(nrow){
+   if(rm){counted=true;}
+   else new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){runCount();o.disconnect();}});},{threshold:.25}).observe(nrow);
+ }
+
+ /* scroll-driven transforms */
+ var header=document.querySelector('header'), bar=document.getElementById('pgbar');
+ var heroImg=document.querySelector('.pwrap img');
+ var pars=[].slice.call(document.querySelectorAll('.rgrid > figure > img'));
+ var wide=window.matchMedia('(min-width: 900px)');
+ var lastY=-1, queued=false;
+ function onScroll(){
+   if(queued) return; queued=true;
+   requestAnimationFrame(function(){
+     queued=false;
+     var y=window.scrollY||window.pageYOffset||0;
+     if(y===lastY) return; lastY=y;
+     var max=document.documentElement.scrollHeight-window.innerHeight;
+     bar.style.transform='scaleX('+(max>0?Math.min(y/max,1):0)+')';
+     
+     if(rm) return;
+     if(heroImg){
+       var p=Math.min(y/640,1);
+       heroImg.style.transform='scale('+(1-p*0.07).toFixed(3)+') translate3d(0,'+(p*-16).toFixed(1)+'px,0)';
+     }
+     if(wide.matches){
+       pars.forEach(function(img){
+         var r=img.parentElement.getBoundingClientRect();
+         if(r.bottom<-160||r.top>window.innerHeight+160) return;
+         var t=(r.top+r.height/2-window.innerHeight/2)/window.innerHeight;
+         img.style.transform='scale(1.1) translate3d(0,'+(t*-22).toFixed(1)+'px,0)';
+       });
+     }
+   });
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll,{passive:true});
+ onScroll();
+
+ /* drag the rail */
+ var rail=document.querySelector('.rail');
+ if(rail){
+   var down=false,sx=0,sl=0;
+   rail.addEventListener('pointerdown',function(e){
+     if(e.pointerType!=='mouse') return;
+     down=true;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag');
+   });
+   rail.addEventListener('pointermove',function(e){ if(down) rail.scrollLeft=sl-(e.clientX-sx); });
+   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+     rail.addEventListener(ev,function(){down=false;rail.classList.remove('drag');});
+   });
+ }
+})();
+</script>
+
+
+<script>
+(function(){
+  var h=document.querySelector('header'), o=document.querySelector('.open');
+  if(!h||!o) return;
+  function upd(){
+    var past=(window.scrollY||0)>(o.offsetHeight-72);
+    h.classList.toggle('tight',past);
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd,{passive:true});
+  upd();
+})();
+</script>
+
+<script>
+(function(){
+  var tf=document.getElementById('topfill'), h=document.querySelector('header');
+  if(!tf||!h) return;
+  function upd(){ tf.classList.toggle('light', h.classList.contains('tight')); }
+  new MutationObserver(upd).observe(h,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('scroll',upd,{passive:true});
+  upd();
+})();
+</script>
+</body>
+</html>
