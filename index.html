@@ -382,6 +382,22 @@ html[dir="rtl"] .brandline,html[dir="rtl"] .tags,html[dir="rtl"] .y{letter-spaci
 .also{margin-top:26px;font-size:12.5px;color:var(--ink2);opacity:.75;line-height:1.7}
 html[dir="rtl"] .lang-en{display:none}
 html:not([dir="rtl"]) .lang-ar{display:none}
+/* mobile nav + language switch */
+.mnav{display:none;align-items:center;gap:8px}
+.langpill{border:1px solid var(--line);border-radius:100px;padding:7px 12px;font-family:'IBM Plex Mono',monospace;
+ font-size:11px;letter-spacing:.04em;background:#fff;color:var(--ink);white-space:nowrap}
+.burger{width:40px;height:34px;border:1px solid var(--line);border-radius:100px;background:#fff;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;cursor:pointer}
+.burger i{display:block;width:14px;height:1.5px;background:var(--ink);transition:transform .25s ease}
+.burger[aria-expanded="true"] i:first-child{transform:translateY(2.75px) rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{transform:translateY(-2.75px) rotate(-45deg)}
+.mdrawer{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);
+ box-shadow:0 20px 40px rgba(22,21,15,.08);padding:4px 0 8px;z-index:41}
+.mdrawer.open{display:block}
+.mdrawer a{display:block;padding:14px 4px;font-size:15px;color:var(--ink);border-bottom:1px solid var(--line)}
+.mdrawer a:last-child{border-bottom:0}
+@media (max-width:1040px){.mnav{display:flex}}
+@media (min-width:1041px){.mdrawer{display:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
@@ -399,6 +415,17 @@ html:not([dir="rtl"]) .lang-ar{display:none}
     <a href="#contact" data-i="6">Contact</a>
     <a class="lang" href="#" data-i="7">EN / العربية</a>
   </nav>
+  <div class="mnav">
+    <a class="lang langpill" href="#" aria-label="Language">العربية</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+  <div class="mdrawer" id="mdrawer">
+    <a href="#story"><span class="lang-en">About</span><span class="lang-ar">نبذة</span></a>
+    <a href="#numbers"><span class="lang-en">Numbers</span><span class="lang-ar">أرقام</span></a>
+    <a href="#programmes"><span class="lang-en">Programmes</span><span class="lang-ar">البرامج</span></a>
+    <a href="#rooms"><span class="lang-en">Photos</span><span class="lang-ar">صور</span></a>
+    <a href="#contact"><span class="lang-en">Contact</span><span class="lang-ar">تواصل</span></a>
+  </div>
 </header>
 
 <section class="open lit">
@@ -808,4 +835,30 @@ html:not([dir="rtl"]) .lang-ar{display:none}
 })();
 </script>
 
+<script>
+(function(){
+  function sync(){
+    var p = document.querySelector('.langpill');
+    if(p) p.textContent = document.documentElement.lang === 'ar' ? 'EN' : 'العربية';
+  }
+  function drawer(){ return document.getElementById('mdrawer'); }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    var b = t.closest('.burger');
+    if(b){
+      var d = drawer(); if(!d) return;
+      var open = d.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      e.preventDefault();
+      return;
+    }
+    if(t.closest('#mdrawer a')){ var dd = drawer(); if(dd) dd.classList.remove('open');
+      var bb = document.querySelector('.burger'); if(bb) bb.setAttribute('aria-expanded','false'); }
+    setTimeout(sync, 0);
+  });
+  try { new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['lang','dir']}); } catch(e){}
+  if(document.readyState !== 'loading') sync(); else document.addEventListener('DOMContentLoaded', sync);
+})();
+</script>
 </body></html>
