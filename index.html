@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en" class="js"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mahmoud Abo Gabal — Trainer, Egypt</title>
@@ -358,6 +357,25 @@ header.hide{transform:translate3d(0,-102%,0)}
   .curtain{display:none}
 }
 
+
+/* ============ i18n / RTL ============ */
+html[dir="rtl"] body{font-family:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif}
+html[dir="rtl"] .open .oimg::after{background:linear-gradient(270deg,rgba(6,5,4,.96) 0%,rgba(6,5,4,.90) 30%,rgba(6,5,4,.62) 58%,rgba(6,5,4,.22) 100%)}
+html[dir="rtl"] .open .otxt > *{margin-right:0}
+html[dir="rtl"] .oname .ser{font-family:'Alexandria',sans-serif;font-style:normal}
+html[dir="rtl"] .sh h2 .it,html[dir="rtl"] .oline .it,html[dir="rtl"] .marq span{font-family:'Alexandria',sans-serif;font-style:normal}
+html[dir="rtl"] .nrow b{transform-origin:100% 80%}
+html[dir="rtl"] .nowline,html[dir="rtl"] .tick span,html[dir="rtl"] .marq span{letter-spacing:0}
+html[dir="rtl"] .hpin{direction:ltr}
+html[dir="rtl"] .htrack{direction:ltr}
+html[dir="rtl"] .nrow b{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .nrow .y{letter-spacing:0}
+html[dir="rtl"] .htrack figcaption{text-align:right;letter-spacing:0}
+html[dir="rtl"] .nrow p,html[dir="rtl"] .pc p,html[dir="rtl"] .qc p{line-height:1.75}
+html[dir="rtl"] .contact h2{line-height:1.35}
+html[dir="rtl"] .brandline,html[dir="rtl"] .tags,html[dir="rtl"] .y{letter-spacing:0}
+.lang{cursor:pointer}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
@@ -366,125 +384,125 @@ header.hide{transform:translate3d(0,-102%,0)}
 <div class="wrap">
 
 <header style="background:#fdfaf4">
-  <div class="name">Mahmoud Abo Gabal<i>.</i></div>
+  <div class="name" data-i="1">Mahmoud Abo Gabal<i>.</i></div>
   <nav>
-    <a href="#story">About</a>
-    <a href="#numbers">Numbers</a>
-    <a href="#programmes">Programmes</a>
-    <a href="#rooms">Photos</a>
-    <a href="#contact">Contact</a>
-    <a class="lang" href="#">EN / العربية</a>
+    <a href="#story" data-i="2">About</a>
+    <a href="#numbers" data-i="3">Numbers</a>
+    <a href="#programmes" data-i="4">Programmes</a>
+    <a href="#rooms" data-i="5">Photos</a>
+    <a href="#contact" data-i="6">Contact</a>
+    <a class="lang" href="#" data-i="7">EN / العربية</a>
   </nav>
 </header>
 
-<section class="open">
+<section class="open lit">
   <div class="oimg"><img src="assets/photos/hall-dark.jpg" alt="The hall from the back"></div>
   <div class="otxt">
-    <p class="oeye">Trainer &middot; Egypt &middot; Since 2017</p>
-    <h1 class="oname"><span class="mask"><span class="ln1">Mahmoud</span></span><span class="mask"><span class="ser ln2">Abo Gabal</span></span></h1>
-    <p class="oline">I teach people how to walk into a room and <span class="it">be believed</span>.</p>
-    <p class="osub">Soft skills, employability and training of trainers. Twenty-five thousand people through my sessions since I started at seventeen.</p>
+    <p class="oeye" data-i="8">Trainer · Egypt · Since 2017</p>
+    <h1 class="oname" data-i="9"><span class="mask"><span class="ln1">Mahmoud</span></span><span class="mask"><span class="ser ln2">Abo Gabal</span></span></h1>
+    <p class="oline" data-i="10">I teach people how to walk into a room and <span class="it">be believed</span>.</p>
+    <p class="osub" data-i="11">Soft skills, employability and training of trainers. Twenty-five thousand people through my sessions since I started at seventeen.</p>
     <div class="btns">
-      <a class="btn" href="#contact">Book a programme</a>
-      <a class="btn o" href="#numbers">The numbers</a>
+      <a class="btn" href="#contact" data-i="12">Book a programme</a>
+      <a class="btn o" href="#numbers" data-i="13">The numbers</a>
     </div>
   </div>
-  <div class="ocue"><span>Scroll</span><i></i></div>
+  <div class="ocue" data-i="14"><span>Scroll</span><i></i></div>
 </section>
 
 <div class="intro">
-  <div class="pwrap">
+  <div class="pwrap hin on" style="transition-delay: 70ms;">
     <div class="disc"></div>
-    <div class="ph"><img src="assets/photos/portrait-sun.jpg" alt="Mahmoud Abo Gabal"></div>
-    <div class="badge"><b>200+</b><span>trainers taught</span></div>
+    <div class="ph"><img src="assets/photos/portrait-sun.jpg" alt="Mahmoud Abo Gabal" style="transform: translate3d(0px, 0px, 0px);"></div>
+    <div class="badge" data-i="15"><b>200+</b><span>trainers taught</span></div>
   </div>
-  <div class="now">
-    <div class="lbl">Right now</div>
-    <p><b style="font-weight:600">Training Specialist at eyouth</b> &mdash; employability, personal branding and interview preparation, plus the freelancing track for gig-economy programmes.</p>
-    <div class="pill">Open for 2027</div>
-    <div class="nowline">Based in Cairo &middot; works across Egypt</div>
+  <div class="now" data-rv="" style="transition-delay: 0ms;">
+    <div class="lbl" data-i="16">Right now</div>
+    <p data-i="17"><b style="font-weight:600">Training Specialist at eyouth</b> — employability, personal branding and interview preparation, plus the freelancing track for gig-economy programmes.</p>
+    <div class="pill" data-i="18">Open for 2027</div>
+    <div class="nowline" data-i="19">Based in Cairo · works across Egypt</div>
   </div>
 </div>
 
-<div class="tick"><div class="in">
+<div class="tick" data-rv="" style="transition-delay: 0ms;"><div class="in" data-i="20">
   <span>25,000+ trained</span><span>200+ trainers taught</span><span>600 hours · one summer</span><span>3,000+ in MCIT grants</span><span>500+ women · Femmelancers</span>
   <span>25,000+ trained</span><span>200+ trainers taught</span><span>600 hours · one summer</span><span>3,000+ in MCIT grants</span><span>500+ women · Femmelancers</span>
 </div></div>
 
 <section id="story">
-  <div class="sh"><h2>The short <span class="it">version</span></h2><em>Beheira → Cairo → everywhere</em></div>
+  <div class="sh" data-rv="" style="transition-delay: 0ms;"><h2 data-i="21">The short <span class="it">version</span></h2><em data-i="22">Beheira → Cairo → everywhere</em></div>
   <div class="story">
     <div>
-      <p>I started at seventeen, in Beheira schools: <b>300 awareness sessions, more than 10,000 students.</b> Nobody was talking to them about the things I talked about.</p>
-      <p>Since then the room is bigger and the subject is employability, freelancing and how to train other trainers, but the method has not moved: put people under a real constraint, give them a task, and let the room show them what they can do.</p>
-      <p>In Tanta, five days of soft skills ended with engineers building structures out of scrap on the floor. In Alexandria, engineering students spent a summer learning to sell work they had not made yet.</p>
-      <p>I work in Arabic with students, graduates and trainers between 16 and 35, and in English with NGOs and international programmes.</p>
+      <p data-rv="" style="transition-delay: 0ms;" data-i="23">I started at seventeen, in Beheira schools: <b>300 awareness sessions, more than 10,000 students.</b> Nobody was talking to them about the things I talked about.</p>
+      <p data-rv="" style="transition-delay: 65ms;" data-i="24">Since then the room is bigger and the subject is employability, freelancing and how to train other trainers, but the method has not moved: put people under a real constraint, give them a task, and let the room show them what they can do.</p>
+      <p data-rv="" style="transition-delay: 130ms;" data-i="25">In Tanta, five days of soft skills ended with engineers building structures out of scrap on the floor. In Alexandria, engineering students spent a summer learning to sell work they had not made yet.</p>
+      <p data-rv="" style="transition-delay: 195ms;" data-i="26">I work in Arabic with students, graduates and trainers between 16 and 35, and in English with NGOs and international programmes.</p>
     </div>
   </div>
 </section>
 
 <section id="numbers">
-  <div class="sh"><h2>Numbers, <span class="it">with the year</span></h2><em>Each one tied to a programme</em></div>
+  <div class="sh" data-rv="" style="transition-delay: 65ms;"><h2 data-i="27">Numbers, <span class="it">with the year</span></h2><em data-i="28">Each one tied to a programme</em></div>
   <div class="nrow">
-    <div><span class="y">2017 → today</span><b><span class="n" data-to="25000">25,000</span><i>+</i></b><p>people through my sessions</p></div>
-    <div><span class="y">TOT · 2024</span><b><span class="n" data-to="200">200</span><i>+</i></b><p>trainers taught to train</p></div>
-    <div><span class="y">NTI × Career 180 · 2025</span><b><span class="n" data-to="600">600</span></b><p>students, 600 hours, 100 sessions</p></div>
-    <div><span class="y">MCIT grants</span><b><span class="n" data-to="3000">3,000</span><i>+</i></b><p>students in funded programmes</p></div>
-    <div><span class="y">Instagram · today</span><b><span class="n" data-to="61.2" data-dec="1">61.2</span><i>K</i></b><p>followers on @abogabal_career</p></div>
+    <div data-rv="" style="transition-delay: 0ms;"><span class="y" data-i="29">2017 → today</span><b data-i="30"><span class="n" data-to="25000">25,000</span><i>+</i></b><p data-i="31">people through my sessions</p></div>
+    <div data-rv="" style="transition-delay: 65ms;"><span class="y" data-i="32">TOT · 2024</span><b data-i="33"><span class="n" data-to="200">200</span><i>+</i></b><p data-i="34">trainers taught to train</p></div>
+    <div data-rv="" style="transition-delay: 130ms;"><span class="y" data-i="35">NTI × Career 180 · 2025</span><b data-i="36"><span class="n" data-to="600">600</span></b><p data-i="37">students, 600 hours, 100 sessions</p></div>
+    <div data-rv="" style="transition-delay: 195ms;"><span class="y" data-i="38">MCIT grants</span><b data-i="39"><span class="n" data-to="3000">3,000</span><i>+</i></b><p data-i="40">students in funded programmes</p></div>
+    <div data-rv="" style="transition-delay: 260ms;"><span class="y" data-i="41">Instagram · today</span><b data-i="42"><span class="n" data-to="61.2" data-dec="1">61.2</span><i>K</i></b><p data-i="43">followers on @abogabal_career</p></div>
   </div>
-  <div class="proof">
+  <div class="proof" data-i="44">
     <span><b>#1 Career Development Trainer, Egypt</b> — Favikon ranking</span>
     <span><b>LinkedIn Top 200 Creators</b> — Teaching &amp; Education</span>
   </div>
 </section>
 
-<div class="marq" aria-hidden="true"><div class="min">
-  <span>TOT</span><i>&middot;</i><span>Employability</span><i>&middot;</i><span>Personal branding</span><i>&middot;</i><span>Freelancing</span><i>&middot;</i><span>Interview prep</span><i>&middot;</i><span>Coaching</span><i>&middot;</i>
-  <span>TOT</span><i>&middot;</i><span>Employability</span><i>&middot;</i><span>Personal branding</span><i>&middot;</i><span>Freelancing</span><i>&middot;</i><span>Interview prep</span><i>&middot;</i><span>Coaching</span><i>&middot;</i>
+<div class="marq" aria-hidden="true"><div class="min" data-i="45">
+  <span>TOT</span><i>·</i><span>Employability</span><i>·</i><span>Personal branding</span><i>·</i><span>Freelancing</span><i>·</i><span>Interview prep</span><i>·</i><span>Coaching</span><i>·</i>
+  <span>TOT</span><i>·</i><span>Employability</span><i>·</i><span>Personal branding</span><i>·</i><span>Freelancing</span><i>·</i><span>Interview prep</span><i>·</i><span>Coaching</span><i>·</i>
 </div></div>
 
 <section id="programmes">
-  <div class="sh"><h2>What I <span class="it">run</span></h2><em>Four formats</em></div>
+  <div class="sh" data-rv="" style="transition-delay: 130ms;"><h2 data-i="46">What I <span class="it">run</span></h2><em data-i="47">Four formats</em></div>
   <div class="pgrid">
-    <div class="pc"><div class="no">01 / TOT</div><h3>Training of trainers</h3>
-      <p>Twenty to forty trainers, five days. They leave with a session they designed, delivered and were critiqued on.</p>
-      <div class="tags">Etijah · UNFPA · NIGSD</div></div>
-    <div class="pc"><div class="no">02 / EMPLOYABILITY</div><h3>Freelancing &amp; work readiness</h3>
-      <p>Six hundred engineering students over one summer, across governorates, with Career 180 and NTI.</p>
-      <div class="tags">NTI · Career 180 · eyouth</div></div>
-    <div class="pc"><div class="no">03 / COACHING</div><h3>One-to-one</h3>
-      <p>Two hundred sessions and counting, online, for people making their first or second career move.</p>
-      <div class="tags">Online · by referral</div></div>
+    <div class="pc" data-rv="" style="transition-delay: 0ms;"><div class="no" data-i="48">01 / TOT</div><h3 data-i="49">Training of trainers</h3>
+      <p data-i="50">Twenty to forty trainers, five days. They leave with a session they designed, delivered and were critiqued on.</p>
+      <div class="tags" data-i="51">Etijah · UNFPA · NIGSD</div></div>
+    <div class="pc" data-rv="" style="transition-delay: 65ms;"><div class="no" data-i="52">02 / EMPLOYABILITY</div><h3 data-i="53">Freelancing &amp; work readiness</h3>
+      <p data-i="54">Six hundred engineering students over one summer, across governorates, with Career 180 and NTI.</p>
+      <div class="tags" data-i="55">NTI · Career 180 · eyouth</div></div>
+    <div class="pc" data-rv="" style="transition-delay: 130ms;"><div class="no" data-i="56">03 / COACHING</div><h3 data-i="57">One-to-one</h3>
+      <p data-i="58">Two hundred sessions and counting, online, for people making their first or second career move.</p>
+      <div class="tags" data-i="59">Online · by referral</div></div>
   </div>
 </section>
 
 <section id="rooms">
-  <div class="sh"><h2>In the <span class="it">room</span></h2><em>Real sessions, real cohorts</em></div>
+  <div class="sh" data-rv="" style="transition-delay: 195ms;"><h2 data-i="60">In the <span class="it">room</span></h2><em data-i="61">Real sessions, real cohorts</em></div>
   <div class="hsec">
     <div class="hpin">
-      <div class="htrack">
-        <figure><img src="assets/photos/theatre-red.jpg" alt="On stage in a theatre hall"><figcaption>On stage &middot; theatre hall</figcaption></figure>
-        <figure><img src="assets/photos/mic.jpg" alt="With a mic, mid-session"><figcaption>With a mic, mid-session</figcaption></figure>
-        <figure><img src="assets/photos/strengths.jpg" alt="Beside the strengths screen"><figcaption>Discover your strengths</figcaption></figure>
-        <figure class="hend"><div><b>Three rooms</b><span>Three hundred more.</span></div></figure>
+      <div class="htrack" style="transform: translate3d(0px, 0px, 0px);">
+        <figure><img src="assets/photos/theatre-red.jpg" alt="On stage in a theatre hall"><figcaption data-i="62">On stage · theatre hall</figcaption></figure>
+        <figure><img src="assets/photos/mic.jpg" alt="With a mic, mid-session"><figcaption data-i="63">With a mic, mid-session</figcaption></figure>
+        <figure><img src="assets/photos/strengths.jpg" alt="Beside the strengths screen"><figcaption data-i="64">Discover your strengths</figcaption></figure>
+        <figure class="hend"><div data-i="65"><b>Three rooms</b><span>Three hundred more.</span></div></figure>
       </div>
     </div>
   </div>
 </section>
 
 <section id="said">
-  <div class="sh"><h2>What people <span class="it">say</span></h2><em>In their own words</em></div>
+  <div class="sh" data-rv="" style="transition-delay: 260ms;"><h2 data-i="66">What people <span class="it">say</span></h2><em data-i="67">In their own words</em></div>
   <div class="qs">
-    <div class="qc"><p>"Before his training I struggled with severe social anxiety and thought speaking in front of an audience was nearly impossible. In a short period he got me to speak in front of over 1,000 people with total confidence."</p>
-      <div class="w"><b>Zeyad Emara</b> · engineering student, Damanhour</div></div>
-    <div class="qc"><p>"He provided us with valuable insights into freelancing: how to build a portfolio, write effective proposals, communicate with clients. Real-world knowledge that goes beyond theory."</p>
-      <div class="w"><b>Liza Awad</b> · NTI freelancing cohort</div></div>
+    <div class="qc" data-rv="" style="transition-delay: 0ms;"><p data-i="68">"Before his training I struggled with severe social anxiety and thought speaking in front of an audience was nearly impossible. In a short period he got me to speak in front of over 1,000 people with total confidence."</p>
+      <div class="w" data-i="69"><b>Zeyad Emara</b> · engineering student, Damanhour</div></div>
+    <div class="qc" data-rv="" style="transition-delay: 65ms;"><p data-i="70">"He provided us with valuable insights into freelancing: how to build a portfolio, write effective proposals, communicate with clients. Real-world knowledge that goes beyond theory."</p>
+      <div class="w" data-i="71"><b>Liza Awad</b> · NTI freelancing cohort</div></div>
   </div>
 </section>
 
 <section id="orgs">
-  <div class="sh"><h2>Who I work <span class="it">with</span></h2><em>Current and recent</em></div>
-  <div class="orgs">
+  <div class="sh" data-rv="" style="transition-delay: 325ms;"><h2 data-i="72">Who I work <span class="it">with</span></h2><em data-i="73">Current and recent</em></div>
+  <div class="orgs" data-i="74">
     <span>NTI</span><span>Career 180</span><span>eyouth</span><span>Etijah</span><span>UNFPA</span>
     <span>Ministry of Youth &amp; Sports</span><span>NIGSD · Ministry of Planning</span><span>MCIT</span>
     <span>Entreprenelle / MINT</span><span>CEDARE</span><span>TEDxMillennium</span><span>EDU2be</span>
@@ -492,21 +510,21 @@ header.hide{transform:translate3d(0,-102%,0)}
 </section>
 
 <div class="contact" id="contact">
-  <p class="eyebrow">Book a programme</p>
-  <h2>Tell me about the room you have, <span class="it">I'll tell you what we do in it.</span></h2>
-  <p>Programme design, TOT cohorts of 20 to 40, employability modules for universities and NGOs, and one-to-one coaching.</p>
-  <a class="btn" href="mailto:mahmoudhamdy7122@gmail.com">Email me</a>
-  <div class="cline">
-    <div><span class="k">Email</span><a href="mailto:mahmoudhamdy7122@gmail.com">mahmoudhamdy7122@gmail.com</a></div>
-    <div><span class="k">Phone</span><a href="tel:+201274129589">+20 127 412 9589</a></div>
-    <div><span class="k">Elsewhere</span><a href="https://www.linkedin.com/in/abogabal1">LinkedIn</a> · <a href="https://www.instagram.com/abogabal_career">Instagram</a></div>
+  <p class="eyebrow" data-rv="" style="transition-delay: 0ms;" data-i="75">Book a programme</p>
+  <h2 data-rv="" style="transition-delay: 65ms;" data-i="76"><span class="wd" style="transition-delay:0ms">Tell</span> <span class="wd" style="transition-delay:40ms">me</span> <span class="wd" style="transition-delay:80ms">about</span> <span class="wd" style="transition-delay:120ms">the</span> <span class="wd" style="transition-delay:160ms">room</span> <span class="wd" style="transition-delay:200ms">you</span> <span class="wd" style="transition-delay:240ms">have,</span> <span class="wd" style="transition-delay:280ms">I'll</span> <span class="wd" style="transition-delay:320ms">tell</span> <span class="wd" style="transition-delay:360ms">you</span> <span class="wd" style="transition-delay:400ms">what</span> <span class="wd" style="transition-delay:440ms">we</span> <span class="wd" style="transition-delay:480ms">do</span> <span class="wd" style="transition-delay:520ms">in</span> <span class="wd" style="transition-delay:560ms">it.</span></h2>
+  <p data-rv="" style="transition-delay: 130ms;" data-i="77">Programme design, TOT cohorts of 20 to 40, employability modules for universities and NGOs, and one-to-one coaching.</p>
+  <a class="btn" href="mailto:mahmoudhamdy7122@gmail.com" data-rv="" style="transition-delay: 195ms;" data-i="78">Email me</a>
+  <div class="cline" data-rv="" style="transition-delay: 260ms;">
+    <div><span class="k" data-i="79">Email</span><a href="mailto:mahmoudhamdy7122@gmail.com" data-i="80">mahmoudhamdy7122@gmail.com</a></div>
+    <div><span class="k" data-i="81">Phone</span><a href="tel:+201274129589" data-i="82">+20 127 412 9589</a></div>
+    <div><span class="k" data-i="83">Elsewhere</span><a href="https://www.linkedin.com/in/abogabal1" data-i="84">LinkedIn</a> · <a href="https://www.instagram.com/abogabal_career" data-i="85">Instagram</a></div>
   </div>
 </div>
 
-<footer><span>Mahmoud Hamdy Abo Gabal</span><span>El-Rahmaniya, Beheira, Egypt</span><span>Last updated December 2026</span></footer>
+<footer data-i="86"><span>Mahmoud Hamdy Abo Gabal</span><span>El-Rahmaniya, Beheira, Egypt</span><span>Last updated December 2026</span></footer>
 </div>
 
-<div id="pgbar"></div>
+<div id="pgbar" style="transform: scaleX(0);"></div>
 <script>
 (function(){
  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -714,7 +732,52 @@ header.hide{transform:translate3d(0,-102%,0)}
   window.addEventListener('resize',onScroll,{passive:true});
   frame();
 })();
+</script><div class="curtain out"></div>
+
+
+
+
+<script>
+(function(){
+  var AR = {"1": "محمود أبو جبل<i>.</i>", "2": "نبذة", "3": "أرقام", "4": "البرامج", "5": "صور", "6": "تواصل", "7": "العربية / EN", "8": "مدرّب · مصر · منذ 2017", "9": "<span class=\"mask\"><span class=\"ln1\">محمود</span></span><span class=\"mask\"><span class=\"ser ln2\">أبو جبل</span></span>", "10": "بعلّم الناس إزاي يدخلوا المكان و<span class=\"it\">يبقى لهم كلمة مسموعة</span>.", "11": "مهارات ناعمة، وجاهزية للعمل، وتدريب مدربين. خمسة وعشرين ألف واحد عدّوا على جلساتي من وأنا عندي سبعتاشر سنة.", "12": "احجز برنامج", "13": "الأرقام", "14": "<span>انزل</span><i></i>", "15": "<b>200+</b><span>مدرّب اتدرّبوا</span>", "16": "دلوقتي", "17": "<b style=\"font-weight:600\">أخصائي تدريب في eyouth</b> — جاهزية للعمل، وعلامة شخصية، وتحضير للمقابلات، بالإضافة لمسار العمل الحر لبرامج الاقتصاد الحر.", "18": "متاح في 2027", "19": "مقيم في القاهرة · بشتغل في كل مصر", "20": "<span>25,000+ اتدرّبوا</span><span>200+ مدرّب</span><span>600 ساعة · صيف واحد</span><span>3,000+ في منح MCIT</span><span>500+ ست · Femmelancers</span> <span>25,000+ اتدرّبوا</span><span>200+ مدرّب</span><span>600 ساعة · صيف واحد</span><span>3,000+ في منح MCIT</span><span>500+ ست · Femmelancers</span>", "21": "النسخة <span class=\"it\">القصيرة</span>", "22": "البحيرة → القاهرة → كل مكان", "23": "بدأت وأنا عندي سبعتاشر سنة، في مدارس البحيرة: <b>300 جلسة توعية، وأكتر من 10,000 طالب.</b> مكانش حد بيتكلم معاهم في اللي كنت بتكلم فيه.", "24": "بعدها المكان كبر والموضوع بقى جاهزية للعمل وعمل حر وإزاي تدرّب مدربين، بس الطريقة مااتغيرتش: حط الناس تحت ضغط حقيقي، اديهم مهمة، وسيب المكان يوريهم هما يقدرونا يعملوا إيه.", "25": "في طنطا، خمس أيام مهارات ناعمة خلصت والمهندسين بيبنوا هياكل من كراتين على الأرض. وفي إسكندرية، طلبة هندسة قضوا صيف بيتعلموا يبيعوا شغل لسه ما اتعملش.", "26": "بشتغل بالعربي مع الطلبة والخريجين والمدربين من 16 لـ 35 سنة، وبالإنجليزي مع المنظمات والبرامج الدولية.", "27": "أرقام، <span class=\"it\">بالسنة</span>", "28": "كل رقم مرتبط ببرنامج", "29": "2017 → النهارده", "31": "واحد عدّى على جلساتي", "32": "TOT · 2024", "34": "مدرّب اتدرب على التدريب", "35": "NTI × Career 180 · 2025", "37": "طالب، 600 ساعة، 100 جلسة", "38": "منح MCIT", "40": "طالب في برامج ممولة", "41": "إنستجرام · النهارده", "43": "متابع على <span dir=\"ltr\">@abogabal_career</span>", "44": "<span><b>#1 مدرّب تطوير مهني في مصر</b> — تصنيف Favikon</span> <span><b>LinkedIn Top 200 Creators</b> — تعليم وتدريب</span>", "45": "<span>TOT</span><i>·</i><span>جاهزية للعمل</span><i>·</i><span>علامة شخصية</span><i>·</i><span>عمل حر</span><i>·</i><span>تحضير مقابلات</span><i>·</i><span>كوتشينج</span><i>·</i><span>TOT</span><i>·</i><span>جاهزية للعمل</span><i>·</i><span>علامة شخصية</span><i>·</i><span>عمل حر</span><i>·</i><span>تحضير مقابلات</span><i>·</i><span>كوتشينج</span><i>·</i>", "46": "اللي <span class=\"it\">بقدمه</span>", "47": "أربع صيغ", "48": "01 / TOT", "49": "تدريب المدربين", "50": "من عشرين لأربعين مدرّب، خمس أيام. بيطلعوا بجلسة هم صمموها وقدّموها واتنقدوا عليها.", "51": "إتيجاه · UNFPA · NIGSD", "52": "02 / جاهزية للعمل", "53": "العمل الحر والجاهزية للعمل", "54": "ستمية طالب هندسة في صيف واحد، في محافظات مختلفة، مع Career 180 وNTI.", "55": "NTI · Career 180 · eyouth", "56": "03 / كوتشينج", "57": "فردي", "58": "ميتين جلسة ولسه، أونلاين، لناس بتاخد أول أو تاني خطوة في مسارها المهني.", "59": "أونلاين · بالترشيح", "60": "في <span class=\"it\">القاعة</span>", "61": "جلسات حقيقية، دفعات حقيقية", "62": "على المسرح · قاعة مسرح", "63": "بالميك · وسط جلسة", "64": "اكتشف نقاط قوتك", "65": "<b>تلات قاعات</b><span>وتلاتمية غيرهم.</span>", "66": "اللي الناس <span class=\"it\">بتقوله</span>", "67": "بكلامهم", "68": "«قبل تدريبه كنت بعاني من رهبة اجتماعية شديدة وكنت فاكر إني مش هقدر أتكلم قدام حد. في وقت قصير خلاني أتكلم قدام أكتر من 1000 واحد وواثق تمامًا.»", "69": "<b>زياد عمارة</b> · طالب هندسة، دمنهور", "70": "«فتح لنا باب العمل الحر: إزاي تبني بورتفوليو، وتكتب عرض كويس، وتتكلم مع العميل. معرفة من الواقع مش من الكتب.»", "71": "<b>ليزا عوض</b> · دفعة العمل الحر، NTI", "72": "اللي <span class=\"it\">بشتغل معاهم</span>", "73": "حاليًا وقريبًا", "74": "<span>NTI</span><span>Career 180</span><span>eyouth</span><span>إتيجاه</span><span>UNFPA</span> <span>وزارة الشباب والرياضة</span><span>المعهد القومي للحوكمة · وزارة التخطيط</span><span>وزارة الاتصالات</span> <span>Entreprenelle / MINT</span><span>CEDARE</span><span>TEDxMillennium</span><span>EDU2be</span>", "75": "احجز برنامج", "77": "تصميم برامج، دفعات TOT من 20 لـ 40، وحدات جاهزية للعمل للجامعات والمنظمات، وكوتشينج فردي.", "78": "ابعتلي إيميل", "79": "إيميل", "81": "تليفون", "83": "حساباته", "86": "<span>محمود حمدي أبو جبل</span><span>الرحمانية، البحيرة، مصر</span><span>آخر تحديث ديسمبر 2026</span>"};
+  var CONTACT = {en: "Tell me about the room you have, I'll tell you what we do in it.", ar: "احكيلي عن القاعة اللي عندك، وأنا أقولك هنعمل فيها إيه."};
+  var els = [].slice.call(document.querySelectorAll('[data-i]'));
+  els.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
+  function fixContact(ar){
+    var ch = document.querySelector('.contact h2');
+    if(!ch) return;
+    var txt = ar ? CONTACT.ar : CONTACT.en;
+    ch.innerHTML = txt.split(' ').map(function(w,i){
+      return '<span class="wd" style="transition-delay:'+(i*40)+'ms">'+w+'</span>';
+    }).join(' ');
+    ch.classList.add('lit');
+  }
+  function apply(lang){
+    var ar = lang === 'ar';
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.body.classList.toggle('ar', ar);
+    els.forEach(function(el){
+      var k = el.getAttribute('data-i');
+      if(k === '76') return;
+      el.innerHTML = (ar && AR[k]) ? AR[k] : el.getAttribute('data-en');
+    });
+    fixContact(ar);
+    var t = document.querySelector('.lang');
+    if(t) t.textContent = ar ? 'العربية / EN' : 'EN / العربية';
+    try { localStorage.setItem('abogabal-lang', lang); } catch(e){}
+  }
+  var saved = 'en';
+  try { saved = localStorage.getItem('abogabal-lang') || 'en'; } catch(e){}
+  if(saved === 'ar') apply('ar');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('.lang') : null;
+    if(!a) return;
+    e.preventDefault();
+    var cur = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    apply(cur === 'ar' ? 'en' : 'ar');
+  });
+})();
 </script>
 
-</body>
-</html>
+</body></html>
