@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahmoud Abo Gabal — Trainer</title>
+<meta name="description" content="Mahmoud Abo Gabal — soft skills, employability and training of trainers. 25,000+ trained since 2017.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#080807; --bg2:#0d0d0c; --ink:#f4f1ea; --ink2:#a8a49a; --ink3:#6d6a62;
+ --acc:#ff5a2b; --acc-soft:#ff7a4d; --line:rgba(244,241,234,.12);
+ --disp:'Instrument Serif',serif; --sans:'Alexandria',system-ui,sans-serif;
+ --mono:'IBM Plex Mono',monospace;
+ --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+ -webkit-font-smoothing:antialiased;line-height:1.55}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+/* ---------- fixed chrome ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;
+ padding:18px clamp(20px,4vw,56px);background:linear-gradient(180deg,rgba(8,8,7,.92),rgba(8,8,7,0));
+ transition:transform .8s var(--ease),background .5s ease}
+header.hide{transform:translateY(-102%)}
+header .brand{font-weight:600;font-size:14px;letter-spacing:-.01em}
+header .brand i{color:var(--acc);font-style:normal}
+header nav{display:flex;gap:26px;align-items:center;font-size:12.5px;color:var(--ink2)}
+header nav a:hover{color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:100px;
+ padding:7px 13px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.langpill{border:1px solid var(--line);border-radius:100px;padding:7px 12px;font-family:var(--mono);font-size:10.5px;
+ letter-spacing:.08em;background:rgba(255,255,255,.03);color:var(--ink);white-space:nowrap;cursor:pointer}
+.mnav{display:none;align-items:center;gap:8px}
+.burger{width:40px;height:34px;border:1px solid var(--line);border-radius:100px;background:rgba(255,255,255,.03);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;cursor:pointer}
+.burger i{display:block;width:14px;height:1.5px;background:var(--ink);transition:transform .3s var(--ease)}
+.burger[aria-expanded="true"] i:first-child{transform:translateY(2.75px) rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{transform:translateY(-2.75px) rotate(-45deg)}
+.mdrawer{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(8,8,7,.98);
+ border-bottom:1px solid var(--line);padding:6px clamp(20px,4vw,56px) 14px}
+.mdrawer.open{display:block}
+.mdrawer a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.mdrawer a:last-child{border-bottom:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:clip;
+ padding:120px 0 40px;background:radial-gradient(90% 70% at 78% 18%,rgba(255,90,43,.16),transparent 60%),var(--bg)}
+.hero .glow{position:absolute;width:52vw;height:52vw;right:-8vw;top:-6vw;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,90,43,.30),rgba(255,90,43,.05) 55%,transparent 70%);filter:blur(30px);pointer-events:none}
+.hero .glow2{position:absolute;width:34vw;height:34vw;left:-6vw;bottom:-10vw;border-radius:50%;
+ background:radial-gradient(circle,rgba(120,160,255,.10),transparent 65%);filter:blur(40px);pointer-events:none}
+.hero .inner{position:relative;z-index:2;width:100%}
+.hero .topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(18px,4vh,44px);flex-wrap:wrap}
+.micro{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink3)}
+h1.name{margin:0;font-family:var(--sans);font-weight:700;letter-spacing:-.045em;line-height:.82;
+ font-size:clamp(64px,13.5vw,190px);text-transform:none}
+h1.name .ln{display:block;overflow:hidden}
+h1.name .ln > span{display:block;transform:translate3d(0,110%,0)}
+h1.name.lit .ln > span{transform:translate3d(0,0,0);transition:transform 1.35s var(--ease)}
+h1.name .it{font-family:var(--disp);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--acc)}
+.hero .sub{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:end;margin-top:clamp(20px,4vh,40px);
+ padding-inline-end:clamp(0px,26vw,380px)}
+.hero .lede{font-size:clamp(16px,1.55vw,21px);color:var(--ink2);max-width:46ch;margin:0}
+.hero .lede b{color:var(--ink);font-weight:600}
+.hero .stats{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
+.hero .stats div{border-top:1px solid var(--line);padding-top:10px;min-width:104px}
+.hero .stats b{display:block;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;font-weight:600}
+.hero .stats span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.portrait{position:absolute;right:clamp(0px,2vw,28px);bottom:0;width:clamp(240px,28vw,400px);z-index:1;
+ pointer-events:none;opacity:.88}
+.portrait img{width:100%;filter:grayscale(1) contrast(1.3) brightness(.82);
+ -webkit-mask-image:radial-gradient(120% 100% at 60% 36%,#000 28%,rgba(0,0,0,.6) 54%,transparent 74%);
+ mask-image:radial-gradient(120% 100% at 60% 36%,#000 28%,rgba(0,0,0,.6) 54%,transparent 74%)}
+.scrollcue{display:flex;align-items:center;gap:10px;margin-top:clamp(22px,5vh,50px);font-family:var(--mono);
+ font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink3)}
+.scrollcue i{display:block;width:52px;height:1px;background:linear-gradient(90deg,var(--acc),transparent);animation:cue 2.6s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleX(.2);transform-origin:0 50%;opacity:.4}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:.3}}
+
+/* ---------- marquee ---------- */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.band .track{display:flex;white-space:nowrap;animation:mv 64s linear infinite;will-change:transform}
+.band span{font-family:var(--disp);font-size:clamp(26px,3.4vw,46px);padding-inline-end:34px;color:var(--ink)}
+.band span em{font-style:normal;color:var(--acc)}
+@keyframes mv{to{transform:translate3d(-50%,0,0)}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:clamp(70px,11vh,140px) 0}
+.snum{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.snum b{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--acc)}
+.snum i{flex:1;height:1px;background:var(--line)}
+.snum span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+h2.big{margin:0 0 26px;font-size:clamp(34px,6.4vw,92px);line-height:.95;letter-spacing:-.035em;font-weight:700}
+h2.big .it{font-family:var(--disp);font-style:italic;font-weight:400;color:var(--acc);letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,72px);align-items:start}
+.two p{margin:0 0 16px;color:var(--ink2);font-size:clamp(15px,1.25vw,17.5px);max-width:52ch}
+.two p b{color:var(--ink);font-weight:600}
+
+/* numbers panel */
+.panel{background:linear-gradient(160deg,#ff6a3c,#ff3d0f 55%,#e0330a);color:#140b06;border-radius:26px;
+ padding:clamp(30px,5vw,64px);position:relative;overflow:hidden}
+.panel::after{content:"";position:absolute;width:60%;height:120%;right:-10%;top:-10%;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,255,255,.28),transparent 62%);pointer-events:none}
+.panel .nrow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px);position:relative;z-index:1}
+.panel .nrow b{display:block;font-size:clamp(34px,5.2vw,76px);line-height:1;letter-spacing:-.03em;font-weight:700}
+.panel .nrow b i{font-style:normal;font-size:.55em;vertical-align:super}
+.panel .nrow p{margin:8px 0 0;font-size:12.5px;line-height:1.45;opacity:.8;max-width:20ch}
+.panel .nrow .y{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+
+/* timeline */
+.tl{position:relative;margin-top:34px}
+.tl::before{content:"";position:absolute;inset-inline-start:9px;top:6px;bottom:6px;width:1px;
+ background:linear-gradient(180deg,var(--acc),rgba(255,90,43,.15))}
+.tl .row{position:relative;padding-inline-start:44px;padding-bottom:clamp(26px,4vw,46px)}
+.tl .row::before{content:"";position:absolute;inset-inline-start:3px;top:7px;width:13px;height:13px;border-radius:50%;
+ border:1px solid var(--acc);background:var(--bg)}
+.tl .row.now::before{background:var(--acc);box-shadow:0 0 18px var(--acc)}
+.tl .yr{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--acc);margin-bottom:8px}
+.tl h3{margin:0 0 6px;font-size:clamp(19px,2.2vw,28px);letter-spacing:-.02em;font-weight:600}
+.tl p{margin:0;color:var(--ink2);font-size:14.5px;max-width:60ch}
+
+/* carousel */
+.carousel{position:relative}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 22px;
+ scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.card{flex:0 0 clamp(260px,32vw,400px);scroll-snap-align:start;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+ border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(160deg,rgba(255,255,255,.22),transparent 40%,rgba(255,90,43,.28));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card .k{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--acc);margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:clamp(20px,2.1vw,27px);letter-spacing:-.02em;font-weight:600}
+.card p{margin:0;color:var(--ink2);font-size:14px}
+.card.quote p{font-size:clamp(15px,1.5vw,18px);color:var(--ink);line-height:1.6}
+.card.quote .who{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.railbtns{display:flex;gap:10px;margin-top:6px}
+.railbtns button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);
+ cursor:pointer;font-size:15px}
+.railbtns button:hover{border-color:var(--acc);color:var(--acc)}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.rooms figure{margin:0;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line)}
+.rooms img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.rooms figure:hover img{transform:scale(1.04)}
+.rooms figcaption{position:absolute;inset:auto 0 0 0;padding:16px;font-family:var(--mono);font-size:9.5px;
+ letter-spacing:.18em;text-transform:uppercase;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+.rooms .tall{grid-row:span 2;min-height:420px}
+.rooms .small{min-height:200px}
+
+/* orgs */
+.logos{display:flex;flex-wrap:wrap;gap:clamp(26px,4vw,64px);align-items:center;margin-top:26px}
+.logos img{height:34px;width:auto;filter:invert(1) grayscale(1) brightness(1.6);opacity:.6;transition:opacity .5s var(--ease)}
+.logos img:hover{opacity:1}
+.also{margin-top:22px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+
+/* contact */
+.cta{padding:clamp(70px,12vh,150px) 0;background:radial-gradient(80% 80% at 50% 0%,rgba(255,90,43,.16),transparent 65%)}
+.cta h2{margin:0 0 26px;font-size:clamp(40px,8.6vw,132px);line-height:.9;letter-spacing:-.04em;font-weight:700}
+.cta h2 .it{font-family:var(--disp);font-style:italic;font-weight:400;color:var(--acc)}
+.cta .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:100px;padding:15px 26px;font-size:14px;
+ border:1px solid var(--line);color:var(--ink);transition:transform .7s var(--ease),background .4s ease,color .4s ease}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#140b06;font-weight:600}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid:hover{box-shadow:0 14px 40px rgba(255,90,43,.35)}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink3);font-size:12.5px}
+footer .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+
+/* reveals */
+.rv{clip-path:inset(-6% -6% 108% -6%);transition:clip-path 1.2s var(--ease)}
+.rv.in{clip-path:inset(-6% -6% -6% -6%)}
+.fade{opacity:0;transform:translate3d(0,18px,0);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.fade.in{opacity:1;transform:none}
+
+/* grain + vignette */
+.grain,.vig{position:fixed;inset:0;pointer-events:none}
+.grain{z-index:70;opacity:.055;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.62'/></svg>");background-size:180px 180px}
+.vig{z-index:69;background:radial-gradient(120% 90% at 50% 40%,transparent 42%,rgba(0,0,0,.42) 100%)}
+
+/* rtl */
+html[dir="rtl"] body{font-family:'Alexandria',system-ui,sans-serif}
+html[dir="rtl"] h1.name,html[dir="rtl"] h2.big,html[dir="rtl"] .cta h2{font-family:'Alexandria',system-ui,sans-serif;
+ letter-spacing:0;font-weight:700;line-height:1.02}
+html[dir="rtl"] h1.name .it,html[dir="rtl"] h2.big .it,html[dir="rtl"] .cta h2 .it{font-family:'Alexandria',sans-serif;font-style:normal;color:var(--acc)}
+html[dir="rtl"] .band span{font-family:'Alexandria',sans-serif}
+html[dir="rtl"] h1.name{font-size:clamp(50px,10.2vw,146px);line-height:1.22}
+html[dir="rtl"] h1.name .ln{line-height:1.26;padding-top:.04em}
+html[dir="rtl"] h1.name .ln > span{padding-bottom:.06em}
+html[dir="rtl"] .hero{padding-top:96px}
+html[dir="rtl"] .portrait{right:auto;left:clamp(0px,2vw,28px)}
+html[dir="rtl"] .portrait img{-webkit-mask-image:radial-gradient(120% 100% at 40% 36%,#000 28%,rgba(0,0,0,.6) 54%,transparent 74%);mask-image:radial-gradient(120% 100% at 40% 36%,#000 28%,rgba(0,0,0,.6) 54%,transparent 74%)}
+html[dir="rtl"] .cta h2,html[dir="rtl"] h2.big{line-height:1.14}
+html[dir="rtl"] .hero .stats b{unicode-bidi:isolate;direction:ltr;display:inline-block}
+html[dir="rtl"] .tl::before{inset-inline-start:9px}
+html[dir="rtl"] .rail{direction:ltr}
+html[dir="rtl"] .card{direction:rtl;text-align:right}
+
+@media (max-width:900px){
+ header nav{display:none}
+ .mnav{display:flex}
+ .hero{min-height:auto;padding:104px 0 40px}
+ h1.name{font-size:clamp(56px,17.5vw,92px);line-height:.9}
+ header .brand{font-size:13px;white-space:nowrap}
+ .badge{display:none}
+ .portrait img{border-radius:18px;border:1px solid var(--line);
+  -webkit-mask-image:none;mask-image:none}
+ .portrait{width:min(80vw,330px);margin:18px auto 0}
+ .hero .sub{grid-template-columns:1fr;gap:22px}
+ .portrait{position:relative;right:auto;bottom:auto;width:min(78vw,340px);margin:22px auto -10px;order:-1}
+ .hero{display:block}
+ .two{grid-template-columns:1fr}
+ .panel .nrow{grid-template-columns:1fr 1fr}
+ .rooms{grid-template-columns:1fr}
+ .rooms .tall{min-height:320px}
+ .card{flex:0 0 84vw}
+ .band span{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+ .band .track{animation-duration:120s}
+ .scrollcue i{animation:none}
+ .badge .dot{animation:none}
+ .rv{transition-duration:.6s}
+ .fade{transition-duration:.6s}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Mahmoud Abo Gabal<i>.</i></div>
+  <nav>
+    <a href="#about" data-k="nv1">About</a>
+    <a href="#numbers" data-k="nv2">Numbers</a>
+    <a href="#programmes" data-k="nv3">Programmes</a>
+    <a href="#said" data-k="nv4">Words</a>
+    <a href="#contact" data-k="nv5">Contact</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="badge"><span class="dot"></span><span data-k="avail">Available for 2026 programmes</span></span>
+    <div class="mnav">
+      <a class="langpill" href="#" aria-label="Language">العربية</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mdrawer" id="mdrawer">
+    <a href="#about" data-k="nv1">About</a>
+    <a href="#numbers" data-k="nv2">Numbers</a>
+    <a href="#programmes" data-k="nv3">Programmes</a>
+    <a href="#said" data-k="nv4">Words</a>
+    <a href="#contact" data-k="nv5">Contact</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="glow"></div><div class="glow2"></div>
+  <div class="portrait"><img src="assets/photos/portrait-sun.jpg" alt="Mahmoud Abo Gabal"></div>
+  <div class="inner wrap">
+    <div class="topline">
+      <p class="micro" data-k="eye">Trainer · Egypt · Since 2017</p>
+      <p class="micro">01 — <span data-k="h01">Index</span></p>
+    </div>
+    <h1 class="name"><span class="ln"><span data-k="n1">Mahmoud</span></span><span class="ln"><span class="it" data-k="n2">Abo Gabal</span></span></h1>
+    <div class="sub">
+      <p class="lede" data-k="lede">I teach people how to walk into a room and <b>be believed</b>. Soft skills, employability and training of trainers, since 2017.</p>
+      <div class="stats">
+        <div><b><span data-to="25000">25,000</span>+</b><span data-k="st1">trained</span></div>
+        <div><b>8+</b><span data-k="st2">years</span></div>
+        <div><b>61.2K</b><span data-k="st3">on Instagram</span></div>
+      </div>
+    </div>
+    <div class="scrollcue"><i></i><span data-k="cue">Scroll</span></div>
+  </div>
+</section>
+
+<div class="band"><div class="track">
+  <span data-k="band">25,000+ trained <em>·</em> 200 trainers taught <em>·</em> 600 hours in one summer <em>·</em> 3,000 MCIT grants <em>·</em> 500 women · Femmelancers <em>·</em> </span>
+  <span data-k="band">25,000+ trained <em>·</em> 200 trainers taught <em>·</em> 600 hours in one summer <em>·</em> 3,000 MCIT grants <em>·</em> 500 women · Femmelancers <em>·</em> </span>
+</div></div>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="snum"><b>02</b><i></i><span data-k="s1k">About</span></div>
+    <div class="two">
+      <div>
+        <h2 class="big rv" data-k="s1t">I started at <span class="it">seventeen</span></h2>
+        <p class="fade" data-k="s1p1">My first training was in 2017 in El-Rahmaniya, Beheira. Since then I have worked on one thing: that people leave the room knowing exactly what to do, not just feeling good.</p>
+        <p class="fade" data-k="s1p2">I have worked with the National Telecommunication Institute, Career 180, Etijah, MCIT, universities and youth centres across governorates. I founded EDU2be for youth and development.</p>
+        <p class="fade" data-k="s1p3">The training is not slides. Exercises, situations, and a real attempt for each person to find their voice.</p>
+      </div>
+      <figure class="fade plx" style="margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)">
+        <img src="assets/photos/hall-dark.jpg" alt="The hall from the back" style="width:100%;height:100%;object-fit:cover;min-height:340px">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="numbers" style="padding-top:0">
+  <div class="wrap">
+    <div class="snum"><b>03</b><i></i><span data-k="s2k">Documented numbers</span></div>
+    <div class="panel rv">
+      <div class="nrow">
+        <div><b><span data-to="25000">25,000</span><i>+</i></b><p data-k="n25p">trained since 2017, in halls, theatres and online.</p></div>
+        <div><b><span data-to="200">200</span><i>+</i></b><p data-k="n200p">trainers through the 2024 TOT programme.</p></div>
+        <div><b><span data-to="600">600</span></b><p data-k="n600p">students in summer 2025 with NTI and Career 180, 100 sessions.</p></div>
+        <div><b><span data-to="3000">3,000</span><i>+</i></b><p data-k="n3kp">through the MCIT grants programme.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="track" style="padding-top:0">
+  <div class="wrap">
+    <div class="snum"><b>04</b><i></i><span data-k="s3k">Track</span></div>
+    <div class="two">
+      <div><h2 class="big rv" data-k="s3t">From <span class="it">2017</span> to now</h2></div>
+      <div class="tl">
+        <div class="row now fade"><div class="yr" data-k="y_now">NOW</div><h3 data-k="t_now">Trainer development, employability and career coaching</h3><p data-k="p_now">Ongoing work with education and development organisations, universities and youth centres.</p></div>
+        <div class="row fade"><div class="yr" data-k="y_2025">2025</div><h3 data-k="t_2025">600 students in one summer with NTI and Career 180</h3><p data-k="p_2025">600 training hours and 100 sessions, across governorates.</p></div>
+        <div class="row fade"><div class="yr" data-k="y_2024">2024</div><h3 data-k="t_2024">200 trainers through the training of trainers programme</h3><p data-k="p_2024">Full TOT: session design, room management, and evaluation.</p></div>
+        <div class="row fade"><div class="yr" data-k="y_2017">2017</div><h3 data-k="t_2017">First training, at seventeen</h3><p data-k="p_2017">El-Rahmaniya, Beheira. Everything started here.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="programmes" style="padding-top:0">
+  <div class="wrap">
+    <div class="snum"><b>05</b><i></i><span data-k="s4k">Programmes</span></div>
+    <h2 class="big rv" data-k="s4t">What I <span class="it">run</span></h2>
+    <div class="carousel">
+      <div class="rail">
+        <article class="card"><div class="k">01</div><h3 data-k="p1t">Soft skills</h3><p data-k="p1p">Communication, presenting, time, and working inside a team. Exercises, not lectures.</p></article>
+        <article class="card"><div class="k">02</div><h3 data-k="p2t">Training of trainers</h3><p data-k="p2p">Session design, room management, and measuring effect. For new trainers and those who want to sharpen.</p></article>
+        <article class="card"><div class="k">03</div><h3 data-k="p3t">Freelancing</h3><p data-k="p3p">Building a portfolio, writing a proposal, and handling a client. From the field, not from books.</p></article>
+        <article class="card"><div class="k">04</div><h3 data-k="p4t">Employability</h3><p data-k="p4p">CV, LinkedIn, interviews, and a career plan that is actually a plan.</p></article>
+        <article class="card"><div class="k">05</div><h3 data-k="p5t">Career coaching</h3><p data-k="p5p">One to one, for anyone making a first move or a change.</p></article>
+      </div>
+      <div class="railbtns"><button class="prev" aria-label="Previous">←</button><button class="next" aria-label="Next">→</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="said" style="padding-top:0">
+  <div class="wrap">
+    <div class="snum"><b>06</b><i></i><span data-k="s5k">In their words</span></div>
+    <h2 class="big rv" data-k="s5t">People who <span class="it">trained</span></h2>
+    <div class="carousel">
+      <div class="rail">
+        <article class="card quote"><p data-k="q1">"Before his training I struggled with severe social anxiety and thought speaking in front of an audience was nearly impossible. In a short period he got me to speak in front of over 1,000 people with total confidence."</p><div class="who" data-k="w1">Zeyad Emara · engineering student, Damanhour</div></article>
+        <article class="card quote"><p data-k="q2">"He provided us with valuable insights into freelancing: how to build a portfolio, write effective proposals, communicate with clients. Real-world knowledge that goes beyond theory."</p><div class="who" data-k="w2">Liza Awad · NTI freelancing cohort</div></article>
+        <article class="card quote"><p data-k="q3">"When I attended the course things started to line up in my head. Not just information. I came out with a clear route instead of moving at random."</p><div class="who" data-k="w3">Nermeen Hashem · mobile app developer</div></article>
+        <article class="card quote"><p data-k="q4">"Thank you, our teacher Mahmoud Abo Gabal, for your time, your effort, and information that made a difference for all of us."</p><div class="who" data-k="w4">Mohamed Abdou Hissan · organiser team, Innovation University</div></article>
+      </div>
+      <div class="railbtns"><button class="prev" aria-label="Previous">←</button><button class="next" aria-label="Next">→</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rooms" style="padding-top:0">
+  <div class="wrap">
+    <div class="snum"><b>07</b><i></i><span data-k="s6k">Rooms</span></div>
+    <h2 class="big rv" data-k="s6t">In the <span class="it">room</span></h2>
+    <div class="rooms">
+      <figure class="tall rv"><img src="assets/photos/theatre-red.jpg" alt="On stage in a theatre hall"><figcaption data-k="c2">On stage · theatre hall</figcaption></figure>
+      <figure class="small rv"><img src="assets/photos/mic.jpg" alt="With a mic, mid-session"><figcaption data-k="c3">With a mic · mid-session</figcaption></figure>
+      <figure class="small rv"><img src="assets/photos/strengths.jpg" alt="Beside the strengths screen"><figcaption data-k="c4">Beside the strengths screen</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="orgs" style="padding-top:0">
+  <div class="wrap">
+    <div class="snum"><b>08</b><i></i><span data-k="s7k">Organisations</span></div>
+    <h2 class="big rv" data-k="s7t">Who I work <span class="it">with</span></h2>
+    <div class="logos fade">
+      <img src="assets/logos/nti.png" alt="National Telecommunication Institute">
+      <img src="assets/logos/career180.png" alt="Career 180">
+      <img src="assets/logos/edu2be.png" alt="EDU2be">
+      <img src="assets/logos/tedxmillennium.png" alt="TEDxMillennium">
+      <img src="assets/logos/etijah.png" alt="Etijah">
+    </div>
+    <p class="also" data-k="also">Also: eyouth · UNFPA · MCIT · Ministry of Youth &amp; Sports · NIGSD · Entreprenelle / MINT · CEDARE</p>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="snum"><b>09</b><i></i><span data-k="nv5">Contact</span></div>
+    <h2 class="rv" data-k="ct">Let it <span class="it">happen</span></h2>
+    <p class="fade" data-k="cp" style="color:var(--ink2);max-width:46ch;margin:0 0 24px">If you have a programme, a university, or a team that needs serious training, write.</p>
+    <div class="acts">
+      <a class="btn solid" href="mailto:mahmoudhamdy7122@gmail.com">mahmoudhamdy7122@gmail.com</a>
+      <a class="btn" href="tel:+201274129589">+20 127 412 9589</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span data-k="f1">Mahmoud Abo Gabal · Trainer</span>
+    <span data-k="f2">Egypt · 2026</span>
+    <a href="https://linkedin.com/in/abogabal1" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+  var AR = {"eye": "مدرب · مصر · منذ ٢٠١٧", "avail": "متاح لبرامج ٢٠٢٦", "n1": "محمود", "n2": "أبو جبل", "lede": "بعلّم الناس إزاي يدخلوا المكان ويبقى لكلامهم <b>وزن</b>. مهارات ناعمة وجاهزية للعمل وتدريب مدربين، من ٢٠١٧.", "st1": "متدرّب", "st2": "سنة خبرة", "st3": "متابع إنستجرام", "cue": "انزل", "band": "٢٥ ألف متدرّب <em>·</em> ٢٠٠ مدرب اتدرّبوا <em>·</em> ٦٠٠ ساعة في صيف واحد <em>·</em> ٣ آلاف منح وزارة الاتصالات <em>·</em> ٥٠٠ ست من Femmelancers <em>·</em> ", "s1k": "نبذة", "s1t": "بدأت وأنا <span class=\"it\">سبعتاشر</span>", "s1p1": "أول تدريب ليا كان في ٢٠١٧ في الرحمانية، البحيرة. من ساعتها وأنا بشتغل على حاجة واحدة: إن الشخص يطلع من القاعة وهو عارف يعمل إيه بالظبط، مش بس مبسوط.", "s1p2": "اشتغلت مع المعهد القومي للاتصالات، وCareer 180، ومؤسسة إتيجاه، ووزارة الاتصالات، وجامعات ومراكز شباب في محافظات مختلفة. وأسست EDU2be للشباب والتنمية.", "s1p3": "التدريب عندي مش كلام على سلايدات. تمارين، مواقف، ومحاولة حقيقية إن كل واحد يلاقي صوته.", "s2k": "أرقام موثقة", "s2t": "الأرقام مش <span class=\"it\">ديكور</span>", "n25": "متدرّب", "n25p": "من ٢٠١٧ لحد دلوقتي، في قاعات ومسارح وأونلاين.", "n200": "مدرب", "n200p": "في برنامج تدريب المدربين TOT ٢٠٢٤.", "n600": "طالب و٦٠٠ ساعة", "n600p": "صيف ٢٠٢٥ مع NTI وCareer 180، ١٠٠ جلسة.", "n3k": "منحة", "n3kp": "برنامج منح وزارة الاتصالات.", "s3k": "المسار", "s3t": "من <span class=\"it\">٢٠١٧</span> لحد النهارده", "y_now": "النهارده", "t_now": "تدريب مدربين، برامج جاهزية للعمل، واستشارات مهنية", "p_now": "شغل مستمر مع جهات تعليمية وتنموية، وبرامج في الجامعات ومراكز الشباب.", "y_2025": "٢٠٢٥", "t_2025": "٦٠٠ طالب في صيف واحد مع NTI وCareer 180", "p_2025": "٦٠٠ ساعة تدريب و١٠٠ جلسة، عبر محافظات مختلفة.", "y_2024": "٢٠٢٤", "t_2024": "٢٠٠ مدرب في برنامج تدريب المدربين", "p_2024": "برنامج TOT كامل: تصميم جلسات، إدارة قاعة، وتقييم.", "y_2017": "٢٠١٧", "t_2017": "أول تدريب، وأنا ١٧ سنة", "p_2017": "الرحمانية، البحيرة. من هنا بدأ كل حاجة.", "s4k": "البرامج", "s4t": "اللي <span class=\"it\">بقدمه</span>", "p1t": "المهارات الناعمة", "p1p": "تواصل، عرض، إدارة وقت، وشغل داخل فريق. تمارين مش محاضرات.", "p2t": "تدريب المدربين TOT", "p2p": "تصميم جلسة، إدارة قاعة، وتقييم أثر. للمدربين الجداد واللي عايزين يطوروا.", "p3t": "الفريلانسنج", "p3p": "بناء بورتفوليو، كتابة عرض، والتعامل مع العميل. بالواقع مش بالكتب.", "p4t": "جاهزية للعمل", "p4p": "CV، لينكدإن، مقابلات، وخطة مهنية واضحة.", "p5t": "استشارات مهنية", "p5p": "جلسات فردية لحد بيدور على أول خطوة أو تغيير مسار.", "s5k": "كلامهم", "s5t": "الناس اللي <span class=\"it\">اتدربت</span>", "q1": "«قبل تدريبه كنت بعاني من رهبة اجتماعية شديدة وكنت فاكر إنّي مش هقدر أتكلم قدام حد. في وقت قصير خلاني أتكلم قدام أكثر من ١٠٠٠ واحد واثق تمامًا.»", "w1": "زياد عمارة · طالب هندسة، دمنهور", "q2": "«فتح لنا باب العمل الحر: إزاي تبني بورتفوليو، وتكتب عرض كويس، وتتكلم مع العميل. معرفة من الواقع مش من الكتب.»", "w2": "ليزا عوض · دفعة العمل الحر، NTI", "q3": "«لما حضرت الكورس بدأت الأمور تترتب في دماغي، مش مجرد معلومات وخلاص، وإني أكون رسمة طريق واضح بدل ما أكون ماشية بالعشوائية.»", "w3": "نرمين هاشم · مطوّرة تطبيقات موبايل", "q4": "«نشكرك يا أستاذنا محمود أبو جبل على وقتك وجهدك ومعلوماتك اللي فرقت معانا كلنا.»", "w4": "محمد عبده حسان · فريق التنظيم، جامعة الابتكار", "s6k": "القاعات", "s6t": "في <span class=\"it\">القاعة</span>", "c1": "القاعة من الآخر · مؤتمر", "c2": "على المسرح · قاعة مسرح", "c3": "بالمايك · وسط الجلسة", "c4": "جنب شاشة نقاط القوة", "s7k": "الجهات", "s7t": "اشتغلت <span class=\"it\">مع</span>", "also": "كمان: eyouth · UNFPA · وزارة الاتصالات · وزارة الشباب والرياضة · NIGSD · Entreprenelle / MINT · CEDARE", "ct": "خلّي الحاجة <span class=\"it\">تحصل</span>", "cp": "لو عندك برنامج، أو جامعة، أو فريق محتاج تدريب جدّي، ابعت.", "cb1": "احجز برنامج", "cb2": "الأرقام", "f1": "محمود أبو جبل · مدرب", "f2": "مصر · ٢٠٢٦", "nv1": "نبذة", "nv2": "أرقام", "nv3": "البرامج", "nv4": "كلامهم", "nv5": "تواصل", "h01": "الفهرس"};
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var els = [].slice.call(document.querySelectorAll('[data-k]'));
+  els.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
+  function apply(lang){
+    var ar = lang === 'ar';
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    els.forEach(function(el){
+      var k = el.getAttribute('data-k');
+      el.innerHTML = (ar && AR[k]) ? AR[k] : el.getAttribute('data-en');
+    });
+    var p = document.querySelector('.langpill');
+    if(p) p.textContent = ar ? 'EN' : 'العربية';
+    try{ localStorage.setItem('lux-lang', lang); }catch(e){}
+  }
+  var saved='en'; try{ saved = localStorage.getItem('lux-lang') || 'en'; }catch(e){}
+  if(saved === 'ar') apply('ar');
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('.langpill')){ e.preventDefault();
+      apply(document.documentElement.lang === 'ar' ? 'en' : 'ar'); return; }
+    if(t.closest('.burger')){
+      var d=document.getElementById('mdrawer'); if(!d) return;
+      var open=d.classList.toggle('open');
+      t.closest('.burger').setAttribute('aria-expanded', open?'true':'false'); e.preventDefault(); return;
+    }
+    if(t.closest('#mdrawer a')){ var dd=document.getElementById('mdrawer'); if(dd) dd.classList.remove('open'); }
+  });
+
+  /* smooth scroll */
+  if(!rm && window.Lenis){
+    var lenis = new Lenis({lerp:0.09, wheelMultiplier:0.92, touchMultiplier:1.1});
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  }
+
+  /* name reveal */
+  var nm = document.querySelector('h1.name');
+  if(nm) setTimeout(function(){ nm.classList.add('lit'); }, 260);
+
+  /* reveals */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  var pending = [].slice.call(document.querySelectorAll('.rv,.fade'));
+  pending.forEach(function(el){ io.observe(el); });
+  function revealCheck(){
+    if(!pending.length) return;
+    var vh = window.innerHeight;
+    pending = pending.filter(function(el){
+      if(el.getBoundingClientRect().top < vh*0.94){ el.classList.add('in'); return false; }
+      return true;
+    });
+  }
+
+  /* scroll-linked hero: scale + blur + parallax */
+  var hero = document.querySelector('.hero'), portrait = document.querySelector('.portrait');
+  var nmWrap = document.querySelector('.hero .inner');
+  var last=-1, q=false;
+  function frame(){
+    q=false; var y = window.pageYOffset||0;
+    if(y===last) return; last=y;
+    var vh = window.innerHeight;
+    var p = Math.min(Math.max(y/(vh*0.9),0),1);
+    if(!rm && nmWrap){
+      nmWrap.style.transform = 'translate3d(0,'+(p*-40).toFixed(1)+'px,0) scale('+(1-0.06*p).toFixed(3)+')';
+      nmWrap.style.opacity = (1-0.75*p).toFixed(3);
+    }
+    if(!rm && portrait){ portrait.style.transform = 'translate3d(0,'+(y*0.12).toFixed(1)+'px,0)'; }
+    document.querySelectorAll('.plx').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var mid = r.top + r.height/2 - vh/2;
+      el.style.transform = 'translate3d(0,'+(mid*-0.05).toFixed(1)+'px,0)';
+    });
+    var hdr = document.querySelector('header');
+    if(hdr){
+      if(y>140) hdr.classList.add('hide'); else hdr.classList.remove('hide');
+      if(document.querySelector('.mdrawer.open')) hdr.classList.remove('hide');
+    }
+    revealCheck();
+  }
+  function onScroll(){ if(q) return; q=true; requestAnimationFrame(frame); }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll, {passive:true});
+  frame(); revealCheck();
+  setTimeout(revealCheck, 700); setTimeout(revealCheck, 1600);
+
+  /* drag carousels */
+  [].slice.call(document.querySelectorAll('.rail')).forEach(function(rail){
+    var down=false, sx=0, sl=0, moved=false;
+    rail.addEventListener('pointerdown', function(e){
+      if(e.pointerType==='touch') return;
+      down=true; moved=false; sx=e.clientX; sl=rail.scrollLeft; rail.classList.add('drag');
+    });
+    addEventListener('pointermove', function(e){
+      if(!down) return; var dx=e.clientX-sx;
+      if(Math.abs(dx)>4) moved=true;
+      rail.scrollLeft = sl - dx;
+    });
+    addEventListener('pointerup', function(){ if(!down) return; down=false; rail.classList.remove('drag'); });
+    rail.addEventListener('click', function(e){ if(moved){ e.preventDefault(); } }, true);
+    var next=rail.parentElement.querySelector('.next'), prev=rail.parentElement.querySelector('.prev');
+    var step=function(){ var c=rail.querySelector('.card'); return c ? c.offsetWidth+18 : 320; };
+    if(next) next.addEventListener('click', function(){ rail.scrollBy({left:step()*(document.documentElement.dir==='rtl'?-1:1),behavior:'smooth'}); });
+    if(prev) prev.addEventListener('click', function(){ rail.scrollBy({left:-step()*(document.documentElement.dir==='rtl'?-1:1),behavior:'smooth'}); });
+  });
+
+  /* grain + vignette */
+  var v=document.createElement('div'); v.className='vig'; document.body.appendChild(v);
+  var g=document.createElement('div'); g.className='grain'; document.body.appendChild(g);
+
+  /* counters */
+  var counted=false;
+  function runCount(){
+    if(counted) return; counted=true;
+    [].slice.call(document.querySelectorAll('[data-to]')).forEach(function(el){
+      var to=parseFloat(el.getAttribute('data-to')), dec=parseInt(el.getAttribute('data-dec')||'0',10);
+      var t0=null, dur=1400;
+      function step(ts){ if(!t0) t0=ts; var p=Math.min((ts-t0)/dur,1); var e=1-Math.pow(1-p,3);
+        var v=to*e; el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+        if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+  var panel=document.querySelector('.panel');
+  if(panel){ new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ runCount(); o.disconnect(); } }); },{threshold:.3}).observe(panel); }
+
+  /* magnetic buttons */
+  if(fine && !rm){
+    [].slice.call(document.querySelectorAll('.btn')).forEach(function(b){
+      b.addEventListener('mousemove', function(e){
+        var r=b.getBoundingClientRect();
+        b.style.transform='translate3d('+((e.clientX-r.left-r.width/2)*0.1).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*0.16).toFixed(1)+'px,0)';
+      });
+      b.addEventListener('mouseleave', function(){ b.style.transform=''; });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
