@@ -376,6 +376,12 @@ html[dir="rtl"] .contact h2{line-height:1.35}
 html[dir="rtl"] .brandline,html[dir="rtl"] .tags,html[dir="rtl"] .y{letter-spacing:0}
 .lang{cursor:pointer}
 
+/* logo strip */
+.logostrip{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,3.6vw,52px);margin-top:30px}
+.logostrip img{height:var(--h,32px);width:auto;opacity:.8}
+.also{margin-top:26px;font-size:12.5px;color:var(--ink2);opacity:.75;line-height:1.7}
+html[dir="rtl"] .lang-en{display:none}
+html:not([dir="rtl"]) .lang-ar{display:none}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
@@ -500,14 +506,27 @@ html[dir="rtl"] .brandline,html[dir="rtl"] .tags,html[dir="rtl"] .y{letter-spaci
   </div>
 </section>
 
-<section id="orgs">
-  <div class="sh" data-rv="" style="transition-delay: 325ms;"><h2 data-i="72">Who I work <span class="it">with</span></h2><em data-i="73">Current and recent</em></div>
-  <div class="orgs" data-i="74">
-    <span>NTI</span><span>Career 180</span><span>eyouth</span><span>Etijah</span><span>UNFPA</span>
-    <span>Ministry of Youth &amp; Sports</span><span>NIGSD · Ministry of Planning</span><span>MCIT</span>
-    <span>Entreprenelle / MINT</span><span>CEDARE</span><span>TEDxMillennium</span><span>EDU2be</span>
+<section id="orgs"><div class="lang-en">
+  <div class="sh"><h2>Who I work <span class="it">with</span></h2><em>Selected partners</em></div>
+  <div class="logostrip">
+    <img src="assets/logos/nti.png" alt="National Telecommunication Institute (NTI)" style="--h:31px">
+    <img src="assets/logos/career180.png" alt="Career 180" style="--h:25px">
+    <img src="assets/logos/edu2be.png" alt="EDU2be - for youth and development" style="--h:27px">
+    <img src="assets/logos/tedxmillennium.png" alt="TEDxMillennium" style="--h:31px">
+    <img src="assets/logos/etijah.png" alt="Etijah - Youth and Development Consultancy Institute" style="--h:42px">
   </div>
-</section>
+  <p class="also">Also worked with: eyouth &middot; UNFPA &middot; MCIT &middot; Ministry of Youth &amp; Sports &middot; NIGSD &middot; Entreprenelle / MINT &middot; CEDARE</p>
+</div><div class="lang-ar">
+  <div class="sh"><h2>جهات <span class="it">اشتغلت معاها</span></h2><em>شركاء مختارين</em></div>
+  <div class="logostrip">
+    <img src="assets/logos/nti.png" alt="المعهد القومي للاتصالات" style="--h:31px">
+    <img src="assets/logos/career180.png" alt="كارير 180" style="--h:25px">
+    <img src="assets/logos/edu2be.png" alt="EDU2be" style="--h:27px">
+    <img src="assets/logos/tedxmillennium.png" alt="TEDxMillennium" style="--h:31px">
+    <img src="assets/logos/etijah.png" alt="مؤسسة إتيجاه للشباب والتنمية" style="--h:42px">
+  </div>
+  <p class="also">كمان: eyouth &middot; UNFPA &middot; وزارة الاتصالات &middot; وزارة الشباب والرياضة &middot; NIGSD &middot; Entreprenelle / MINT &middot; CEDARE</p>
+</div></section>
 
 <div class="contact" id="contact">
   <p class="eyebrow" data-rv="" style="transition-delay: 0ms;" data-i="75">Book a programme</p>
