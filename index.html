@@ -185,7 +185,8 @@ footer{display:flex;justify-content:space-between;padding:26px 0 40px;font-famil
 .open .oimg{position:absolute;inset:0;width:100%}
 .open .oimg img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
 .open .oimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,5,4,.96) 0%,rgba(6,5,4,.90) 30%,rgba(6,5,4,.62) 58%,rgba(6,5,4,.22) 100%)}
-.open .otxt{position:relative;z-index:2;text-shadow:0 1px 24px rgba(0,0,0,.45);padding:118px max(40px,calc(50vw - 590px)) 118px;max-width:660px}
+.open .otxt{position:relative;z-index:2;text-shadow:0 1px 24px rgba(0,0,0,.45);padding:118px 40px;max-width:1180px;margin:0 auto;width:100%}
+.open .otxt > *{max-width:580px}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:stretch;padding:40px 0 0}
 .intro .pwrap{max-width:100%;justify-self:stretch}
 .intro .pwrap .disc{display:none}
