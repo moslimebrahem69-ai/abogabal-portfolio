@@ -286,6 +286,78 @@ header{background:#fdfaf4!important;color:#16150f!important}
   .open .otxt{padding:16px 24px 40px}
   .oname{font-size:clamp(38px,10.5vw,50px)}
 }
+
+/* ============ motion v2 ============ */
+html{scroll-behavior:auto}
+.curtain{position:fixed;inset:0;background:#0b0a08;z-index:200;transform:translate3d(0,0,0);will-change:transform}
+.curtain.out{transform:translate3d(0,-100%,0);transition:transform .85s cubic-bezier(.76,0,.24,1)}
+header{transition:transform .38s cubic-bezier(.4,0,.2,1),padding .28s ease,box-shadow .28s ease}
+header.hide{transform:translate3d(0,-102%,0)}
+
+[data-rv]{opacity:0;transform:translate3d(0,44px,0);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1)}
+[data-rv].in{opacity:1;transform:translate3d(0,0,0)}
+
+.mask{display:block;overflow:hidden}
+.mask > span{display:block;transform:translate3d(0,115%,0);transition:transform 1.05s cubic-bezier(.16,1,.3,1)}
+.lit .mask > span{transform:translate3d(0,0,0)}
+.lit .mask:nth-child(1) > span{transition-delay:.12s}
+.lit .mask:nth-child(2) > span{transition-delay:.26s}
+
+.open .oimg img{animation:kb 8s cubic-bezier(.22,.61,.36,1) both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.open .otxt > *{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.lit .otxt > *{opacity:1;transform:none}
+.lit .oeye{transition-delay:.34s}
+.lit .oname{transition-delay:.42s}
+.lit .oline{transition-delay:.72s}
+.lit .osub{transition-delay:.82s}
+.lit .btns{transition-delay:.94s}
+.lit .ocue{transition-delay:1.1s}
+.lit .ocue span,.lit .ocue i{opacity:1}
+
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:56px 0 0;padding:18px 0;background:var(--bg)}
+.marq .min{display:flex;gap:26px;align-items:center;white-space:nowrap;width:max-content;animation:mq 26s linear infinite;will-change:transform}
+.marq span{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(26px,3.4vw,44px);letter-spacing:-.01em;color:var(--ink)}
+.marq i{font-style:normal;color:var(--acc);font-size:20px}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+.hsec{position:relative;height:240vh}
+.hpin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.htrack{display:flex;gap:22px;padding:0 40px;will-change:transform}
+.htrack figure{margin:0;position:relative;flex:0 0 auto;width:44vw;border-radius:16px;overflow:hidden;background:var(--soft)}
+.htrack figure img{width:100%;height:62vh;object-fit:cover;display:block;transform:scale(1.14);transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
+.htrack figure.on img{transform:scale(1)}
+.htrack figcaption{position:absolute;bottom:0;left:0;right:0;padding:26px 16px 12px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55))}
+.htrack .hend{width:34vw;display:flex;align-items:center;justify-content:center;background:none}
+.htrack .hend b{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(30px,4vw,54px);line-height:1;letter-spacing:-.02em}
+.htrack .hend span{display:block;margin-top:10px;font-size:13px;color:var(--ink2)}
+
+.nrow b{font-size:clamp(38px,4.6vw,58px)}
+.nrow b.pop{transform:scale(1.06);transition:transform .34s cubic-bezier(.34,1.56,.64,1)}
+.nrow b{transform-origin:0 80%;display:inline-block;transition:transform .34s cubic-bezier(.34,1.56,.64,1)}
+
+.contact h2 .wd{display:inline-block;opacity:0;transform:translate3d(0,24px,0);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.contact h2.lit .wd{opacity:1;transform:none}
+
+@media (max-width:1040px){
+  .hsec{height:190vh}
+  .htrack{padding:0 20px;gap:14px}
+  .htrack figure{width:78vw}
+  .htrack figure img{height:52vh}
+  .htrack .hend{width:60vw}
+  @keyframes kb{from{transform:scale(1.18)}to{transform:scale(1.1)}}
+  .open .oimg img{object-position:50% 58%}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-rv]{opacity:1!important;transform:none!important}
+  .mask > span{transform:none!important}
+  .open .otxt > *{opacity:1!important;transform:none!important}
+  .contact h2 .wd{opacity:1!important;transform:none!important}
+  .htrack figure img{transform:none!important}
+  .curtain{display:none}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
@@ -309,7 +381,7 @@ header{background:#fdfaf4!important;color:#16150f!important}
   <div class="oimg"><img src="assets/photos/hall-dark.jpg" alt="The hall from the back"></div>
   <div class="otxt">
     <p class="oeye">Trainer &middot; Egypt &middot; Since 2017</p>
-    <h1 class="oname"><span class="ln1">Mahmoud</span><span class="ser ln2">Abo Gabal</span></h1>
+    <h1 class="oname"><span class="mask"><span class="ln1">Mahmoud</span></span><span class="mask"><span class="ser ln2">Abo Gabal</span></span></h1>
     <p class="oline">I teach people how to walk into a room and <span class="it">be believed</span>.</p>
     <p class="osub">Soft skills, employability and training of trainers. Twenty-five thousand people through my sessions since I started at seventeen.</p>
     <div class="btns">
@@ -366,6 +438,11 @@ header{background:#fdfaf4!important;color:#16150f!important}
   </div>
 </section>
 
+<div class="marq" aria-hidden="true"><div class="min">
+  <span>TOT</span><i>&middot;</i><span>Employability</span><i>&middot;</i><span>Personal branding</span><i>&middot;</i><span>Freelancing</span><i>&middot;</i><span>Interview prep</span><i>&middot;</i><span>Coaching</span><i>&middot;</i>
+  <span>TOT</span><i>&middot;</i><span>Employability</span><i>&middot;</i><span>Personal branding</span><i>&middot;</i><span>Freelancing</span><i>&middot;</i><span>Interview prep</span><i>&middot;</i><span>Coaching</span><i>&middot;</i>
+</div></div>
+
 <section id="programmes">
   <div class="sh"><h2>What I <span class="it">run</span></h2><em>Four formats</em></div>
   <div class="pgrid">
@@ -383,10 +460,15 @@ header{background:#fdfaf4!important;color:#16150f!important}
 
 <section id="rooms">
   <div class="sh"><h2>In the <span class="it">room</span></h2><em>Real sessions, real cohorts</em></div>
-  <div class="rgrid">
-    <figure><img src="assets/photos/theatre-red.jpg" alt="On stage in a theatre hall"><figcaption>On stage · theatre hall</figcaption></figure>
-    <figure><img src="assets/photos/mic.jpg" alt="With a mic, mid-session"><figcaption>With a mic, mid-session</figcaption></figure>
-    <figure><img src="assets/photos/strengths.jpg" alt="Beside the strengths screen"><figcaption>Discover your strengths</figcaption></figure>
+  <div class="hsec">
+    <div class="hpin">
+      <div class="htrack">
+        <figure><img src="assets/photos/theatre-red.jpg" alt="On stage in a theatre hall"><figcaption>On stage &middot; theatre hall</figcaption></figure>
+        <figure><img src="assets/photos/mic.jpg" alt="With a mic, mid-session"><figcaption>With a mic, mid-session</figcaption></figure>
+        <figure><img src="assets/photos/strengths.jpg" alt="Beside the strengths screen"><figcaption>Discover your strengths</figcaption></figure>
+        <figure class="hend"><div><b>Three rooms</b><span>Three hundred more.</span></div></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -546,5 +628,93 @@ header{background:#fdfaf4!important;color:#16150f!important}
   upd();
 })();
 </script>
+
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var d=document;
+
+  /* curtain */
+  if(!rm){
+    var c=d.createElement('div'); c.className='curtain'; d.body.appendChild(c);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      c.classList.add('out');
+      d.querySelector('.open').classList.add('lit');
+      setTimeout(function(){ c.parentNode&&c.parentNode.removeChild(c); }, 1000);
+    });});
+  } else { d.querySelector('.open').classList.add('lit'); }
+
+  /* reveal on enter: bigger travel + image scale */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in','on'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  [].slice.call(d.querySelectorAll('[data-rv]')).forEach(function(el){ io.observe(el); });
+
+  /* header hide on scroll down, show on up */
+  var hdr=d.querySelector('header'), lastY=0;
+  function hdrUpd(y){
+    if(y<80){ hdr.classList.remove('hide'); lastY=y; return; }
+    if(y>lastY+6) hdr.classList.add('hide');
+    else if(y<lastY-6) hdr.classList.remove('hide');
+    lastY=y;
+  }
+
+  /* counters + pop */
+  var counted=false;
+  function runCount(){
+    if(counted) return; counted=true;
+    [].slice.call(d.querySelectorAll('.nrow .n')).forEach(function(el){
+      var to=parseFloat(el.getAttribute('data-to')); if(!to) return;
+      var dec=parseInt(el.getAttribute('data-dec')||'0',10), t0=null, dur=1250;
+      function step(ts){
+        if(!t0) t0=ts; var p=Math.min((ts-t0)/dur,1);
+        var e=1-Math.pow(1-p,3), v=to*e;
+        el.textContent=dec? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+        if(p<1) requestAnimationFrame(step);
+        else { var b=el.parentElement; b.classList.add('pop'); setTimeout(function(){b.classList.remove('pop');},360); }
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var nrow=d.querySelector('.nrow');
+  if(nrow){ if(rm){counted=true;} else new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){runCount();o.disconnect();}});},{threshold:.3}).observe(nrow); }
+
+  /* contact headline: word by word */
+  var ch=d.querySelector('.contact h2');
+  if(ch && !rm){
+    var words=ch.textContent.trim().split(/\s+/);
+    ch.innerHTML=words.map(function(w,i){return '<span class="wd" style="transition-delay:'+(i*40)+'ms">'+w+'</span>';}).join(' ');
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){ch.classList.add('lit');o.disconnect();}});},{threshold:.4}).observe(ch);
+  }
+
+  /* sticky horizontal gallery */
+  var hs=d.querySelector('.hsec'), tr=d.querySelector('.htrack');
+  var heroImg=d.querySelector('.pwrap img'), bar=d.getElementById?null:d.getElementById('pgbar');
+  var progbar=d.getElementById('pgbar');
+  var lastY2=-1, queued=false;
+  function frame(){
+    queued=false;
+    var y=window.pageYOffset||0;
+    if(y===lastY2) return; lastY2=y;
+    var max=d.documentElement.scrollHeight-window.innerHeight;
+    if(progbar) progbar.style.transform='scaleX('+(max>0?Math.min(y/max,1):0)+')';
+    hdrUpd(y);
+    if(rm) return;
+    if(heroImg){ var p=Math.min(y/700,1); heroImg.style.transform='translate3d(0,'+(p*-30).toFixed(1)+'px,0)'; }
+    if(hs && tr){
+      var r=hs.getBoundingClientRect();
+      var span=hs.offsetHeight-window.innerHeight;
+      var prog=Math.min(Math.max(-r.top/span,0),1);
+      var dist=tr.scrollWidth-window.innerWidth+40;
+      if(dist>0) tr.style.transform='translate3d('+(-prog*dist).toFixed(1)+'px,0,0)';
+    }
+  }
+  function onScroll(){ if(queued) return; queued=true; requestAnimationFrame(frame); }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  frame();
+})();
+</script>
+
 </body>
 </html>
