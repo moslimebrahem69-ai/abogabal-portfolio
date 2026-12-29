@@ -27,7 +27,17 @@ cd hero3d && npm install && npx esbuild src.js --bundle --minify --format=iife \
 The bundle goes to `assets/js/hero3d.min.js`. Then:
 
 ```bash
-python3 build2/assemble.py      # lux.html -> index.html
+python3 build2/assemble.py      # deploy/lux.html -> deploy/index.html
+```
+
+`assemble.py` resolves every path from its own location, so the working copy
+must keep this shape:
+
+```
+build2/{assemble.py,extra.css,extra_base.css,slider.js,portrait_card.js,orgs_wall.html}
+deploy/lux.html      # the page template (the same file as lux.html at the root of main)
+deploy/index.html    # written by the assembler, then published to main
+hero3d/{src.js,package.json}
 ```
 
 ## Render and record

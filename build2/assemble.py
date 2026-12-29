@@ -1,6 +1,6 @@
 import io, os, re, sys
 
-BASE = '/workspace/abogabal'
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(BASE + '/deploy/lux.html', encoding='utf-8').read()
 extra_css = open(BASE + '/build2/extra.css', encoding='utf-8').read()
 slider_js = open(BASE + '/build2/slider.js', encoding='utf-8').read()
