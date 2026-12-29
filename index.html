@@ -637,8 +637,43 @@ header .brand .lk-dot{display:none!important}
 .hstage .hfig img{display:block;height:100%;width:auto}
 .hstage .scrollcue{position:absolute!important;left:clamp(20px,4vw,56px);bottom:34px;margin:0!important;z-index:4}
 @media (max-width:899px){.hstage .hfig{height:auto;width:78vw;bottom:-40px}}
+/* hero motion: letters settle into place, the photo eases down from a hair over size */
+@media (prefers-reduced-motion: no-preference){
+ .hstage .hfig{will-change:transform}
+ .hstage .hfig img{opacity:0;transform:scale(1.04);animation:hph .70s cubic-bezier(.22,.61,.36,1) .06s forwards}
+ .hstage .hname .lt{display:inline-block;opacity:0;transform:translate3d(0,40px,0);
+  animation:hlt .38s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(var(--i,0) * 36ms)}
+ .hstage .hname .lt.sp{opacity:1;transform:none;animation:none}
+}
+@keyframes hlt{to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes hph{to{opacity:1;transform:scale(1)}}
+
+/* hero in three: the canvas only replaces the css layers once the pre-check passed */
+.hcanvas{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:2;pointer-events:none}
+html.h3d .hstage .hname,html.h3d .hstage .hfig{visibility:hidden!important}
+html.h3d-on .hstage .hcanvas{display:block}
+/* the letters are inline-blocks in every mode: the split must not reflow the line under reduced motion */
+.hstage .hname .lt{display:inline-block}
+/* the css letter animation never runs under the three stage: the letters are measured before it can move them */
+html.h3d .hstage .hname .lt{animation:none!important;transform:none!important;opacity:1!important}
+/* the chosen name face: Instrument Serif, hosted in the project, a touch heavier so it holds on the dark ground */
+@font-face{font-family:'Instrument Serif Hero';src:url('assets/fonts/InstrumentSerif-Regular.ttf') format('truetype');
+ font-weight:400;font-style:normal;font-display:swap}
+.hstage .hname{font-family:'Instrument Serif Hero','Instrument Serif',serif!important;font-weight:400!important;
+ letter-spacing:-.03em!important;-webkit-text-stroke:.5px currentColor;text-transform:uppercase!important}
 
 </style>
+<script>
+(function(){try{
+ var d=document.documentElement;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var c=document.createElement('canvas');
+ if(!(c.getContext('webgl2')||c.getContext('webgl')))return;
+ d.classList.add('h3d');
+ setTimeout(function(){ if(!window.__h3dOn) d.classList.remove('h3d'); },1500);
+}catch(e){}})();
+</script>
+<link rel="preload" as="script" href="assets/js/hero3d.min.js">
 </head>
 <body>
 
@@ -667,9 +702,10 @@ header .brand .lk-dot{display:none!important}
 
 <section class="hero hstage" id="top">
   <div class="hglow" aria-hidden="true"></div>
+  <canvas class="hcanvas" aria-hidden="true"></canvas>
   <p class="heye">Trainer &middot; Egypt &middot; Since 2017</p>
   <h1 class="hname"><span class="l1">Mahmoud</span><span class="l2">Abo Gabal</span></h1>
-  <figure class="hfig"><img src="assets/photos/portrait-frame.png" alt="Mahmoud Abo Gabal" width="634" height="929"></figure>
+  <figure class="hfig"><img src="assets/photos/portrait-frame.png" srcset="assets/photos/portrait-frame.png 1x, assets/photos/portrait-frame@2x.png 2x" data-hires="assets/photos/portrait-frame@2x.png" alt="Mahmoud Abo Gabal" width="634" height="929"></figure>
   <div class="scrollcue"><i></i><span>Scroll</span></div>
 </section>
 
@@ -1107,12 +1143,84 @@ header .brand .lk-dot{display:none!important}
 </script>
 <script>
 (function(){var n=document.querySelector('.hstage .hname');if(!n)return;
- var ls=[].slice.call(n.children);
+ var lines=[].slice.call(n.children), i=0;
+ /* split each line into letters so they can arrive one after another */
+ lines.forEach(function(line){
+  var t=line.textContent, html='';
+  for(var k=0;k<t.length;k++){
+   var ch=t.charAt(k);
+   html += ch===' ' ? '<span class="lt sp"> </span>' : '<span class="lt" style="--i:'+(i++)+'">'+ch+'</span>';
+  }
+  line.innerHTML=html;
+ });
  function fit(){var w=innerWidth*(innerWidth<900?0.92:0.94);
-  ls.forEach(function(el){el.style.fontSize='100px';
-   var cw=el.getBoundingClientRect().width; if(cw>0){el.style.fontSize=(100*w/cw).toFixed(2)+'px';}});}
+  var hero=document.querySelector('.hstage'), eye=document.querySelector('.hstage .heye');
+  var top=0, bot=innerHeight;
+  if(hero){bot=hero.getBoundingClientRect().height-28;}
+  if(eye){top=eye.getBoundingClientRect().bottom+14;}
+  var maxFS=(bot-top)/1.78;
+  var capped=false;
+  lines.forEach(function(el){el.style.fontSize='100px';
+   var cw=el.getBoundingClientRect().width; if(cw>0){
+    var byW=100*w/cw, fs=Math.min(byW,maxFS);
+    if(fs<byW-0.5) capped=true;
+    el.style.fontSize=fs.toFixed(2)+'px';}});
+  n.style.top = capped ? (((top+bot)/2) + (maxFS*0.04)).toFixed(1)+'px' : '50%';
+  n.style.lineHeight = capped ? '0.74' : '';}
  fit(); addEventListener('resize',fit); addEventListener('orientationchange',fit);
- if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);})();
+ if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+ var rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+ if(rm.matches) return;                       /* static hero, nothing runs */
+ if(document.documentElement.classList.contains('h3d')) return;  /* the three stage owns the motion */
+ var hero=document.querySelector('.hstage'), fig=document.querySelector('.hstage .hfig');
+ if(!hero||!fig) return;
+ var nameTx=0,nameTy=0,figTx=0,figTy=0;        /* current */
+ var tNameTx=0,tNameTy=0,tFigTx=0,tFigTy=0;    /* target */
+ var raf=null, visible=true;
+ function paint(){
+  raf=null;
+  nameTx+=(tNameTx-nameTx)*0.14; nameTy+=(tNameTy-nameTy)*0.14;
+  figTx+=(tFigTx-figTx)*0.14;    figTy+=(tFigTy-figTy)*0.14;
+  n.style.transform='translateY(calc(-50% + '+nameTy.toFixed(2)+'px)) translateX('+nameTx.toFixed(2)+'px)';
+  fig.style.transform='translateX(calc(-50% + '+figTx.toFixed(2)+'px)) translateY('+figTy.toFixed(2)+'px)';
+  if(Math.abs(tNameTy-nameTy)>0.05||Math.abs(tNameTx-nameTx)>0.05||
+     Math.abs(tFigTy-figTy)>0.05||Math.abs(tFigTx-figTx)>0.05){ if(!raf) raf=requestAnimationFrame(paint); }
+ }
+ function kick(){ if(!raf) raf=requestAnimationFrame(paint); }
+ function onScroll(){
+  if(!visible) return;
+  var y=Math.min(window.pageYOffset||document.documentElement.scrollTop||0,600);
+  tNameTy=y*0.07;                 /* the name lags the photo by 7% of the scroll */
+  kick();
+ }
+ function onMove(e){
+  if(!visible) return;
+  var r=hero.getBoundingClientRect();
+  var mx=((e.clientX-r.left)/r.width-0.5)*2, my=((e.clientY-r.top)/r.height-0.5)*2;
+  tNameTx=-mx*8; tNameTy=(Math.min(window.pageYOffset||0,600)*0.07)-my*5;
+  tFigTx=mx*4;   tFigTy=-my*3;
+  kick();
+ }
+ function onLeave(){ tNameTx=0; tFigTx=0; tFigTy=0; onScroll(); }
+ addEventListener('scroll',onScroll,{passive:true});
+ hero.addEventListener('mousemove',onMove,{passive:true});
+ hero.addEventListener('mouseleave',onLeave,{passive:true});
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{threshold:0}).observe(hero);
+ }
+ onScroll();
+})();
+</script>
+<script>
+(function(){var d=document.documentElement;
+ if(!d.classList.contains('h3d'))return;
+ function off(){d.classList.remove('h3d');}
+ var s=document.createElement('script'); s.src='assets/js/hero3d.min.js'; s.async=true;
+ s.onload=function(){ try{ if(window.Hero3D&&Hero3D.start) Hero3D.start(); else off(); }catch(e){ off(); } };
+ s.onerror=off;
+ document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>
