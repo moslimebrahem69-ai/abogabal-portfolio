@@ -21,10 +21,10 @@ build: the 3D hero module, the page assembler, and the render scripts.
 
 ```bash
 cd hero3d && npm install && npx esbuild src.js --bundle --minify --format=iife \
-  --global-name=Hero3D --target=es2019 --outfile=../index.html.tmp && cd ..
+  --global-name=Hero3D --target=es2019 --outfile=../deploy/assets/js/hero3d.min.js && cd ..
 ```
 
-The bundle goes to `assets/js/hero3d.min.js`. Then:
+Then:
 
 ```bash
 python3 build2/assemble.py      # deploy/lux.html -> deploy/index.html
@@ -56,6 +56,11 @@ to drive the clock frame by frame, then:
 ffmpeg -y -framerate 24 -i /tmp/frames3d/f%04d.png -c:v libx264 -pix_fmt yuv420p \
   -crf 19 -movflags +faststart hero.mp4
 ```
+
+## Checked
+
+A fresh clone of this branch, built with the two commands above, produces a
+`deploy/index.html` and a `hero3d.min.js` byte-identical to what `main` serves.
 
 ## Rules the hero follows
 
