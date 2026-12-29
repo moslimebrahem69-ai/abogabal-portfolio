@@ -604,6 +604,16 @@ header .brand .lk-dot{display:none!important}
 .hero .micro span{display:inline!important}
 /* hero is a cover, not a section: drop the duplicate "01 — Index" label */
 .hero .topline>p.micro:nth-child(2){display:none!important}
+/* side index removed at the user's request: no numbers, no sticky rail, no reserved space */
+.sideidx{display:none!important}
+/* availability: plain line in the contact block, no badge, no dot */
+.availnote{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+ color:var(--ink3);margin:26px 0 0;padding:0;border:0;background:none}
+/* nav: lockup left, section links truly centred, nothing on the right */
+@media (min-width:900px){
+  header{justify-content:flex-start!important}
+  header nav{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important}
+}
 
 </style>
 </head>
@@ -619,8 +629,6 @@ header .brand .lk-dot{display:none!important}
     <a href="#contact" data-k="nv5">Contact</a>
   </nav>
   <div class="hgroup">
-    <span class="badge"><span class="dot"></span><span data-k="avail">Available for 2026 programmes</span></span>
-    <a class="langpill" href="#" aria-label="Language"><b class="on">EN</b><i></i><b>AR</b></a>
     <div class="mnav">
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     </div>
@@ -680,7 +688,7 @@ header .brand .lk-dot{display:none!important}
 
 <section class="sec" id="about">
   <div class="wrap">
-    <div class="snum"><b>02</b><i></i><span data-k="s1k">About</span></div>
+    <div class="snum"><b>03</b><i></i><span data-k="s1k">About</span></div>
     <div class="two">
       <div>
         <h2 class="big rv" data-k="s1t">I started at <span class="it">seventeen</span></h2>
@@ -785,6 +793,7 @@ header .brand .lk-dot{display:none!important}
       <a href="https://www.linkedin.com/in/bugabal/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9z"/></svg><span>LinkedIn</span></a>
       <a href="https://www.instagram.com/abogabal_career/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
     </div>
+    <p class="availnote">Available for 2026 programmes</p>
     </div>
     <figure class="pcut"><img src="assets/photos/portrait-frame.png" alt="Mahmoud Abo Gabal"></figure>
     </div>
@@ -803,30 +812,11 @@ header .brand .lk-dot{display:none!important}
 <script src="assets/vendor/lenis.min.js"></script>
 <script>
 (function(){
-  var AR = {"eye": "مدرب · مصر · منذ ٢٠١٧", "avail": "متاح لبرامج ٢٠٢٦", "n1": "محمود", "n2": "أبو جبل", "lede": "بعلّم الناس إزاي يدخلوا المكان ويبقى لكلامهم <b>وزن</b>. مهارات ناعمة وجاهزية للعمل وتدريب مدربين، من ٢٠١٧.", "st1": "متدرّب", "st2": "سنة خبرة", "st3": "متابع إنستجرام", "cue": "انزل", "band": "٢٥ ألف متدرّب <em>·</em> ٢٠٠ مدرب اتدرّبوا <em>·</em> ٦٠٠ ساعة في صيف واحد <em>·</em> ٣ آلاف منح وزارة الاتصالات <em>·</em> ٥٠٠ ست من Femmelancers <em>·</em> ", "s1k": "نبذة", "s1t": "بدأت وأنا <span class=\"it\">سبعتاشر</span>", "s1p1": "أول تدريب ليا كان في ٢٠١٧ في الرحمانية، البحيرة. من ساعتها وأنا بشتغل على حاجة واحدة: إن الشخص يطلع من القاعة وهو عارف يعمل إيه بالظبط، مش بس مبسوط.", "s1p2": "اشتغلت مع المعهد القومي للاتصالات، وCareer 180، ومؤسسة إتيجاه، ووزارة الاتصالات، وجامعات ومراكز شباب في محافظات مختلفة. وأسست EDU2be للشباب والتنمية.", "s1p3": "التدريب عندي مش كلام على سلايدات. تمارين، مواقف، ومحاولة حقيقية إن كل واحد يلاقي صوته.", "s2k": "أرقام موثقة", "s2t": "الأرقام مش <span class=\"it\">ديكور</span>", "n25": "متدرّب", "n25p": "من ٢٠١٧ لحد دلوقتي، في قاعات ومسارح وأونلاين.", "n200": "مدرب", "n200p": "في برنامج تدريب المدربين TOT ٢٠٢٤.", "n600": "طالب و٦٠٠ ساعة", "n600p": "صيف ٢٠٢٥ مع NTI وCareer 180، ١٠٠ جلسة.", "n3k": "منحة", "n3kp": "برنامج منح وزارة الاتصالات.", "s3k": "المسار", "s3t": "من <span class=\"it\">٢٠١٧</span> لحد النهارده", "y_now": "النهارده", "t_now": "تدريب مدربين، برامج جاهزية للعمل، واستشارات مهنية", "p_now": "شغل مستمر مع جهات تعليمية وتنموية، وبرامج في الجامعات ومراكز الشباب.", "y_2025": "٢٠٢٥", "t_2025": "٦٠٠ طالب في صيف واحد مع NTI وCareer 180", "p_2025": "٦٠٠ ساعة تدريب و١٠٠ جلسة، عبر محافظات مختلفة.", "y_2024": "٢٠٢٤", "t_2024": "٢٠٠ مدرب في برنامج تدريب المدربين", "p_2024": "برنامج TOT كامل: تصميم جلسات، إدارة قاعة، وتقييم.", "y_2017": "٢٠١٧", "t_2017": "أول تدريب، وأنا ١٧ سنة", "p_2017": "الرحمانية، البحيرة. من هنا بدأ كل حاجة.", "s4k": "البرامج", "s4t": "اللي <span class=\"it\">بقدمه</span>", "p1t": "المهارات الناعمة", "p1p": "تواصل، عرض، إدارة وقت، وشغل داخل فريق. تمارين مش محاضرات.", "p2t": "تدريب المدربين TOT", "p2p": "تصميم جلسة، إدارة قاعة، وتقييم أثر. للمدربين الجداد واللي عايزين يطوروا.", "p3t": "الفريلانسنج", "p3p": "بناء بورتفوليو، كتابة عرض، والتعامل مع العميل. بالواقع مش بالكتب.", "p4t": "جاهزية للعمل", "p4p": "CV، لينكدإن، مقابلات، وخطة مهنية واضحة.", "p5t": "استشارات مهنية", "p5p": "جلسات فردية لحد بيدور على أول خطوة أو تغيير مسار.", "s5k": "كلامهم", "s5t": "الناس اللي <span class=\"it\">اتدربت</span>", "q1": "«قبل تدريبه كنت بعاني من رهبة اجتماعية شديدة وكنت فاكر إنّي مش هقدر أتكلم قدام حد. في وقت قصير خلاني أتكلم قدام أكثر من ١٠٠٠ واحد واثق تمامًا.»", "w1": "زياد عمارة · طالب هندسة، دمنهور", "q2": "«فتح لنا باب العمل الحر: إزاي تبني بورتفوليو، وتكتب عرض كويس، وتتكلم مع العميل. معرفة من الواقع مش من الكتب.»", "w2": "ليزا عوض · دفعة العمل الحر، NTI", "q3": "«لما حضرت الكورس بدأت الأمور تترتب في دماغي، مش مجرد معلومات وخلاص، وإني أكون رسمة طريق واضح بدل ما أكون ماشية بالعشوائية.»", "w3": "نرمين هاشم · مطوّرة تطبيقات موبايل", "q4": "«نشكرك يا أستاذنا محمود أبو جبل على وقتك وجهدك ومعلوماتك اللي فرقت معانا كلنا.»", "w4": "محمد عبده حسان · فريق التنظيم، جامعة الابتكار", "s6k": "القاعات", "s6t": "في <span class=\"it\">القاعة</span>", "c1": "القاعة من الآخر · مؤتمر", "c2": "على المسرح · قاعة مسرح", "c3": "بالمايك · وسط الجلسة", "c4": "جنب شاشة نقاط القوة", "s7k": "الجهات", "s7t": "اشتغلت <span class=\"it\">مع</span>", "also": "كمان: eyouth · UNFPA · وزارة الاتصالات · وزارة الشباب والرياضة · NIGSD · Entreprenelle / MINT · CEDARE", "ct": "خلّي الحاجة <span class=\"it\">تحصل</span>", "cp": "لو عندك برنامج، أو جامعة، أو فريق محتاج تدريب جدّي، ابعت.", "cb1": "احجز برنامج", "cb2": "الأرقام", "f1": "محمود أبو جبل · مدرب", "f2": "مصر · ٢٠٢٦", "brand": "محمود أبو جبل", "nv1": "نبذة", "nv2": "أرقام", "nv3": "البرامج", "nv4": "كلامهم", "nv5": "تواصل", "h01": "الفهرس", "s2t": "الأرقام مش <span class=\"it\">ديكور</span>", "wdrag": "اسحب"};
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var els = [].slice.call(document.querySelectorAll('[data-k]'));
-  els.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
-  function apply(lang){
-    var ar = lang === 'ar';
-    document.documentElement.lang = ar ? 'ar' : 'en';
-    document.documentElement.dir = ar ? 'rtl' : 'ltr';
-    els.forEach(function(el){
-      var k = el.getAttribute('data-k');
-      el.innerHTML = (ar && AR[k]) ? AR[k] : el.getAttribute('data-en');
-    });
-    var p = document.querySelector('.langpill');
-    if(p) p.textContent = ar ? 'EN' : 'العربية';
-    try{ localStorage.setItem('lux-lang', lang); }catch(e){}
-  }
-  var saved='en'; try{ saved = localStorage.getItem('lux-lang') || 'en'; }catch(e){}
-  if(saved === 'ar') apply('ar');
   document.addEventListener('click', function(e){
     var t = e.target;
     if(!t || !t.closest) return;
-    if(t.closest('.langpill')){ e.preventDefault();
-      apply(document.documentElement.lang === 'ar' ? 'en' : 'ar'); return; }
     if(t.closest('.burger')){
       var d=document.getElementById('mdrawer'); if(!d) return;
       var open=d.classList.toggle('open');
@@ -977,19 +967,6 @@ header .brand .lk-dot{display:none!important}
  function cur(){var y=scrollY+innerHeight*0.3,k=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)k=i});
   links.forEach(function(a,i){a.classList.toggle('cur',i===k)})}
  addEventListener('scroll',cur,{passive:true});cur();})();
-</script>
-<nav class="sideidx" aria-label="Index">
-<a href="#about"><i></i><span>About</span></a>
-<a href="#numbers"><i></i><span>Numbers</span></a>
-<a href="#track"><i></i><span>Track</span></a>
-<a href="#programmes"><i></i><span>Programmes</span></a>
-<a href="#said"><i></i><span>Words</span></a>
-<a href="#rooms"><i></i><span>Rooms</span></a>
-<a href="#orgs"><i></i><span>Orgs</span></a>
-<a href="#contact"><i></i><span>Contact</span></a>
-</nav>
-<script>
-(function(){var a=[].slice.call(document.querySelectorAll(".sideidx a"));var t=a.map(function(x){return document.querySelector(x.getAttribute("href"))});function u(){var y=window.scrollY+window.innerHeight*0.35,k=-1;t.forEach(function(e,i){if(e&&e.offsetTop<=y)k=i});a.forEach(function(x,i){x.classList.toggle("on",i===k)})}window.addEventListener("scroll",u,{passive:true});u()})();
 </script>
 <script>
 /* hero card: the photograph stays sharp, the card tilts as a solid, a light passes over it */
