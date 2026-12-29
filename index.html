@@ -568,6 +568,11 @@ header .brand .nk-sub{font-size:9.5px!important;color:rgba(238,233,222,.55)!impo
 @media (max-width:900px){#said .wtrack{grid-template-columns:1fr!important}#said .wslide:nth-child(even){margin-top:0}}
 /* programmes: one clean row of five */
 @media (min-width:1200px){#programmes .rail{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+/* nav lockup sub-line (CSS, markup-independent) */
+header .brand{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+header .brand::after{content:"Professional trainer";font-family:var(--mono);font-size:9px;letter-spacing:.30em;
+ text-transform:uppercase;color:rgba(238,233,222,.55);line-height:1}
+header .brand .lk-dot{display:none!important}
 
 </style>
 </head>
