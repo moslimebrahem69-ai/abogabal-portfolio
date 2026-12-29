@@ -592,6 +592,16 @@ header .brand .lk-dot{display:none!important}
  font-size:9px;letter-spacing:.18em;white-space:nowrap;pointer-events:none;transition:opacity .3s var(--ease)}
 .sideidx:hover a span,.sideidx a.on:hover span{opacity:1!important}
 .sideidx a.on{opacity:1!important}
+/* hero: section label never crosses the portrait card */
+.hero .snum{max-width:calc(100% - clamp(240px,28vw,400px) - 56px)!important;gap:12px!important}
+.hero .snum b{order:0}
+.hero .snum span{order:1;white-space:nowrap}
+.hero .snum i{order:2;flex:1 1 auto}
+/* hero micro label: keep number and word together, away from the portrait */
+.hero .topline{justify-content:flex-start!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important}
+.hero .micro{display:inline-flex!important;align-items:center!important;gap:8px!important;width:auto!important;
+ max-width:none!important;flex:0 0 auto!important;white-space:nowrap}
+.hero .micro span{display:inline!important}
 
 </style>
 </head>
