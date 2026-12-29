@@ -404,6 +404,16 @@ body{background:var(--bg)}
  color:var(--ink2);opacity:.62;transition:opacity .6s var(--ease);line-height:1.55;padding:0 2px}
 .wall .wm[lang="ar"]{letter-spacing:0;font-size:14px;text-transform:none}
 .wall .wm:hover{opacity:1}
+/* close the dead space between the organisations wall and the contact block */
+#orgs{padding-bottom:clamp(8px,1.6vh,24px)!important}
+.cta{padding-top:clamp(44px,7vh,92px)}
+@media (max-width:520px){
+  #orgs{padding-bottom:6px!important}
+  .cta{padding-top:40px}
+  .wall{margin-top:26px;gap:10px 8px}
+  .wall>span{min-height:34px}
+  .also{margin-top:14px}
+}
 
 </style>
 </head>
@@ -567,20 +577,20 @@ body{background:var(--bg)}
     <h2 class="big rv" data-k="s7t">Who I work <span class="it">with</span></h2>
     <div class="wall fade">
       <span><img src="assets/logos/mono/plan.png" alt="Plan International" style="height:34.0px" width="89" height="34"></span>
-      <span><img src="assets/logos/mono/unfpa.png" alt="UNFPA" style="height:34.0px" width="73" height="34"></span>
-      <span><img src="assets/logos/mono/usaid.png" alt="USAID" style="height:34.0px" width="113" height="34"></span>
-      <span><img src="assets/logos/mono/meta.png" alt="Meta" style="height:26.6px" width="132" height="27"></span>
       <span class="wm">EYouth</span>
+      <span><img src="assets/logos/mono/unfpa.png" alt="UNFPA" style="height:34.0px" width="73" height="34"></span>
       <span><img src="assets/logos/mono/career180.png" alt="Career 180" style="height:34.0px" width="97" height="34"></span>
-      <span><img src="assets/logos/mono/nti.png" alt="National Telecommunication Institute" style="height:34.0px" width="70" height="34"></span>
       <span class="wm">PICO</span>
-      <span><img src="assets/logos/mono/etijah.png" alt="Etijah" style="height:34.0px" width="46" height="34"></span>
+      <span><img src="assets/logos/mono/usaid.png" alt="USAID" style="height:34.0px" width="113" height="34"></span>
+      <span><img src="assets/logos/mono/nti.png" alt="National Telecommunication Institute" style="height:34.0px" width="70" height="34"></span>
       <span class="wm">CEDARE</span>
-      <span><img src="assets/logos/mono/entrepremelle.png" alt="Entrepremelle" style="height:24.1px" width="132" height="24"></span>
-      <span><img src="assets/logos/mono/sawiris.png" alt="Sawiris Foundation for Social Development" style="height:25.9px" width="132" height="26"></span>
+      <span><img src="assets/logos/mono/meta.png" alt="Meta" style="height:26.6px" width="132" height="27"></span>
       <span class="wm" lang="ar">مصر الخير</span>
+      <span><img src="assets/logos/mono/etijah.png" alt="Etijah" style="height:34.0px" width="46" height="34"></span>
       <span class="wm">Ministry of Youth &amp; Sports</span>
+      <span><img src="assets/logos/mono/entrepremelle.png" alt="Entrepremelle" style="height:24.1px" width="132" height="24"></span>
       <span class="wm">CULTIV</span>
+      <span><img src="assets/logos/mono/sawiris.png" alt="Sawiris Foundation for Social Development" style="height:25.9px" width="132" height="26"></span>
       <span class="wm">Ministry of Higher Education</span>
     </div>
     <p class="also" data-k="also2">Also: MCIT &middot; NIGSD</p>
