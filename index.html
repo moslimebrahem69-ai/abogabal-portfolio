@@ -614,6 +614,29 @@ header .brand .lk-dot{display:none!important}
   header{justify-content:flex-start!important}
   header nav{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important}
 }
+/* hero: the framed portrait, standing straight on the page, the name running behind it */
+.hero.hstage{display:block!important;position:relative!important;height:100vh!important;height:100svh!important;
+ min-height:560px!important;padding:0!important;overflow:hidden!important;background:#1b1129}
+.hstage .hglow{display:none!important}
+.hstage .heye{position:absolute!important;left:clamp(20px,4vw,56px)!important;right:auto!important;
+ top:clamp(96px,12vh,140px)!important;margin:0;text-align:left!important;z-index:4;
+ font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink3)}
+.hstage .hname{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;z-index:1;
+ display:flex;flex-direction:column;align-items:center;font-family:var(--sans);font-weight:700;
+ text-transform:uppercase;letter-spacing:-.05em;line-height:.80;color:#efeade;pointer-events:none}
+.hstage .hname span{display:block;width:max-content;white-space:nowrap}
+.hstage .hfig{position:absolute;left:50%;transform:translateX(-50%);margin:0;z-index:3;line-height:0;
+ bottom:-60px;top:auto;
+ height:min(879px, calc(100vh - 56px));
+ height:min(879px, calc(100svh - 56px));width:auto;
+ -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%),
+   linear-gradient(to bottom,#000 0,#000 calc(100% - 80px),transparent 100%);
+ mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%),
+   linear-gradient(to bottom,#000 0,#000 calc(100% - 80px),transparent 100%);
+ -webkit-mask-composite:source-in;mask-composite:intersect}
+.hstage .hfig img{display:block;height:100%;width:auto}
+.hstage .scrollcue{position:absolute!important;left:clamp(20px,4vw,56px);bottom:34px;margin:0!important;z-index:4}
+@media (max-width:899px){.hstage .hfig{height:auto;width:78vw;bottom:-40px}}
 
 </style>
 </head>
@@ -642,26 +665,12 @@ header .brand .lk-dot{display:none!important}
   </div>
 </header>
 
-<section class="hero">
-  <div class="glow"></div><div class="glow2"></div>
-  <div class="portrait" id="p3dwrap">
-    <div class="pcard" id="pcard">
-      <img src="assets/photos/portrait-sun.jpg" alt="Mahmoud Abo Gabal" width="1100" height="1100">
-      <span class="psweep" aria-hidden="true"></span>
-      <span class="pvig" aria-hidden="true"></span>
-    </div>
-  </div>
-  <div class="inner wrap">
-    <div class="topline">
-      <p class="micro" data-k="eye">Trainer · Egypt · Since 2017</p>
-      <p class="micro">01 — <span data-k="h01">Index</span></p>
-    </div>
-    <h1 class="name"><span class="ln"><span data-k="n1">Mahmoud</span></span><span class="ln"><span class="it" data-k="n2">Abo Gabal</span></span></h1>
-    <div class="sub">
-      <p class="lede" data-k="lede">I teach people how to walk into a room and <b>be believed</b>. Soft skills, employability and training of trainers, since 2017.</p>
-    </div>
-    <div class="scrollcue"><i></i><span data-k="cue">Scroll</span></div>
-  </div>
+<section class="hero hstage" id="top">
+  <div class="hglow" aria-hidden="true"></div>
+  <p class="heye">Trainer &middot; Egypt &middot; Since 2017</p>
+  <h1 class="hname"><span class="l1">Mahmoud</span><span class="l2">Abo Gabal</span></h1>
+  <figure class="hfig"><img src="assets/photos/portrait-frame.png" alt="Mahmoud Abo Gabal" width="634" height="929"></figure>
+  <div class="scrollcue"><i></i><span>Scroll</span></div>
 </section>
 
 <div class="band"><div class="track">
@@ -1095,6 +1104,15 @@ header .brand .lk-dot{display:none!important}
   } else { words.classList.add('in'); }
 })();
 
+</script>
+<script>
+(function(){var n=document.querySelector('.hstage .hname');if(!n)return;
+ var ls=[].slice.call(n.children);
+ function fit(){var w=innerWidth*(innerWidth<900?0.92:0.94);
+  ls.forEach(function(el){el.style.fontSize='100px';
+   var cw=el.getBoundingClientRect().width; if(cw>0){el.style.fontSize=(100*w/cw).toFixed(2)+'px';}});}
+ fit(); addEventListener('resize',fit); addEventListener('orientationchange',fit);
+ if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);})();
 </script>
 </body>
 </html>
