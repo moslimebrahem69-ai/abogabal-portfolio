@@ -573,6 +573,13 @@ header .brand{flex-direction:column!important;align-items:flex-start!important;g
 header .brand::after{content:"Professional trainer";font-family:var(--mono);font-size:9px;letter-spacing:.30em;
  text-transform:uppercase;color:rgba(238,233,222,.55);line-height:1}
 header .brand .lk-dot{display:none!important}
+/* three verified quotes: one editorial row of three */
+#said .wtrack{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(24px,3vw,52px)!important}
+#said .wslide:nth-child(even){margin-top:0!important}
+#said .wslide:nth-child(2){margin-top:clamp(24px,3.4vw,56px)!important}
+#said .wslide:nth-child(3){margin-top:clamp(10px,1.6vw,26px)!important}
+#said .wq{max-width:38ch!important}
+@media (max-width:900px){#said .wtrack{grid-template-columns:1fr!important}#said .wslide:nth-child(2),#said .wslide:nth-child(3){margin-top:0!important}}
 
 </style>
 </head>
@@ -701,7 +708,6 @@ header .brand .lk-dot{display:none!important}
     <div class="words" id="words" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Testimonials">
       <div class="wtrack" id="wtrack">
         <article class="wslide"><p class="wq" data-k="q1">"Before his training I struggled with severe social anxiety and thought speaking in front of an audience was nearly impossible. In a short period he got me to speak in front of over 1,000 people with total confidence."</p><div class="who" data-k="w1">Zeyad Emara · engineering student, Damanhour</div></article>
-        <article class="wslide"><p class="wq" data-k="q2">"He provided us with valuable insights into freelancing: how to build a portfolio, write effective proposals, communicate with clients. Real-world knowledge that goes beyond theory."</p><div class="who" data-k="w2">Liza Awad · NTI freelancing cohort</div></article>
         <article class="wslide"><p class="wq" data-k="q3">"When I attended the course things started to line up in my head. Not just information. I came out with a clear route instead of moving at random."</p><div class="who" data-k="w3">Nermeen Hashem · mobile app developer</div></article>
         <article class="wslide"><p class="wq" data-k="q4">"Thank you, our teacher Mahmoud Abo Gabal, for your time, your effort, and information that made a difference for all of us."</p><div class="who" data-k="w4">Mohamed Abdou Hissan · organiser team, Innovation University</div></article>
       </div>
