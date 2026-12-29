@@ -580,6 +580,18 @@ header .brand .lk-dot{display:none!important}
 #said .wslide:nth-child(3){margin-top:clamp(10px,1.6vw,26px)!important}
 #said .wq{max-width:38ch!important}
 @media (max-width:900px){#said .wtrack{grid-template-columns:1fr!important}#said .wslide:nth-child(2),#said .wslide:nth-child(3){margin-top:0!important}}
+/* side index: numbers only, label on hover, no collision with content */
+.sideidx{counter-reset:sidx;left:20px!important;gap:15px!important}
+.sideidx a{position:relative;gap:8px!important;opacity:.55!important}
+.sideidx a::before{counter-increment:sidx;content:counter(sidx,decimal-leading-zero);
+ font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:inherit}
+.sideidx a i{width:10px!important}
+.sideidx a.on i{width:20px!important}
+.sideidx a span{position:absolute;left:44px;top:50%;transform:translateY(-50%);opacity:0!important;
+ background:rgba(8,8,7,.94);border:1px solid rgba(238,233,222,.10);border-radius:3px;padding:4px 9px;
+ font-size:9px;letter-spacing:.18em;white-space:nowrap;pointer-events:none;transition:opacity .3s var(--ease)}
+.sideidx:hover a span,.sideidx a.on:hover span{opacity:1!important}
+.sideidx a.on{opacity:1!important}
 
 </style>
 </head>
