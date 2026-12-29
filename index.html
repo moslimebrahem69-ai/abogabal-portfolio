@@ -602,6 +602,8 @@ header .brand .lk-dot{display:none!important}
 .hero .micro{display:inline-flex!important;align-items:center!important;gap:8px!important;width:auto!important;
  max-width:none!important;flex:0 0 auto!important;white-space:nowrap}
 .hero .micro span{display:inline!important}
+/* hero is a cover, not a section: drop the duplicate "01 — Index" label */
+.hero .topline>p.micro:nth-child(2){display:none!important}
 
 </style>
 </head>
